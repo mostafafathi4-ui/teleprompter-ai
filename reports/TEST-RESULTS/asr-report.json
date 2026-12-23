@@ -1,0 +1,51 @@
+{
+  "engine": "vosk",
+  "voskVersion": "unknown",
+  "languages": {
+    "en-US": {
+      "model": "vosk-model-small-en-us-0.15",
+      "seconds": 11.38,
+      "plain": {
+        "wer": 0.1724,
+        "cer": 0.0698,
+        "words": 29
+      },
+      "guided": {
+        "wer": 0.1379,
+        "cer": 0.062,
+        "words": 29
+      },
+      "guidedText": "good morning everyone today i want to show you how we cut our delivery times in half it started with a simple question where were we actually losing time"
+    },
+    "es-ES": {
+      "model": "vosk-model-small-es-0.42",
+      "seconds": 9.4,
+      "plain": {
+        "wer": 0.2333,
+        "cer": 0.071,
+        "words": 30
+      },
+      "guided": {
+        "wer": 0.2,
+        "cer": 0.1097,
+        "words": 30
+      },
+      "guidedText": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple dónde estábamos perdiendo tiempo de verdad"
+    },
+    "fa-IR": {
+      "model": "vosk-model-small-fa-0.42",
+      "seconds": 9.52,
+      "plain": {
+        "wer": 0.3448,
+        "cer": 0.1545,
+        "words": 29
+      },
+      "guided": {
+        "wer": 0.2069,
+        "cer": 0.1545,
+        "words": 29
+      },
+      "guidedText": "سلام به همه امروز نشان نشان دهم که چطور زمان تحویل را نصف کردیم همه چیز با یک پرسش ساده شروع شد زمان را واقعا کجا از دست کردیم"
+    }
+  }
+}

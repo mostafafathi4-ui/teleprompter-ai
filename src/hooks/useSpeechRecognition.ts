@@ -8,7 +8,8 @@ interface UseSpeechRecognitionProps {
     deviceId: string | null
     // Words of the script; the recognizer only listens for these
     vocabulary: string[]
-    onTranscript: (transcript: string) => void
+    // Called for every report; `isFinal` is false while the utterance grows
+    onTranscript: (transcript: string, isFinal: boolean) => void
     enabled: boolean
 }
 
@@ -43,7 +44,7 @@ export function useSpeechRecognition({
     useEffect(() => {
         const unlisten = listen<SpeechEvent>('speech', ({ payload }) => {
             setHeard(payload.text)
-            onTranscriptRef.current(payload.text)
+            onTranscriptRef.current(payload.text, payload.isFinal)
         })
         return () => {
             unlisten.then((off) => off())

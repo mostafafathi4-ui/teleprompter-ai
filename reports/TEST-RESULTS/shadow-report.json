@@ -1,0 +1,219 @@
+{
+  "generatedAt": "2026-12-23T23:02:27.661Z",
+  "engines": [
+    "align (used by the app)",
+    "matcher.nextPosition (fallback)"
+  ],
+  "results": [
+    {
+      "name": "read-through",
+      "kind": "baseline",
+      "language": "en-US",
+      "expected": 64,
+      "detailed": {
+        "pass": true,
+        "position": 64
+      },
+      "classic": {
+        "pass": true,
+        "position": 64
+      },
+      "agree": true
+    },
+    {
+      "name": "read-in-sentences",
+      "kind": "baseline",
+      "language": "en-US",
+      "expected": 64,
+      "detailed": {
+        "pass": true,
+        "position": 64
+      },
+      "classic": {
+        "pass": true,
+        "position": 64
+      },
+      "agree": true
+    },
+    {
+      "name": "short-pause-keeps-position",
+      "kind": "pause",
+      "language": "en-US",
+      "expected": 14,
+      "detailed": {
+        "pass": true,
+        "position": 14
+      },
+      "classic": {
+        "pass": true,
+        "position": 14
+      },
+      "agree": true
+    },
+    {
+      "name": "repeated-phrase-does-not-jump",
+      "kind": "repetition",
+      "language": "en-US",
+      "expected": 36,
+      "detailed": {
+        "pass": true,
+        "position": 36
+      },
+      "classic": {
+        "pass": true,
+        "position": 36
+      },
+      "agree": true
+    },
+    {
+      "name": "single-word-never-moves-far",
+      "kind": "repetition",
+      "language": "en-US",
+      "expected": 2,
+      "detailed": {
+        "pass": true,
+        "position": 2
+      },
+      "classic": {
+        "pass": true,
+        "position": 2
+      },
+      "agree": true
+    },
+    {
+      "name": "skipped-words",
+      "kind": "skip",
+      "language": "en-US",
+      "expected": 28,
+      "detailed": {
+        "pass": true,
+        "position": 28
+      },
+      "classic": {
+        "pass": true,
+        "position": 28
+      },
+      "agree": true
+    },
+    {
+      "name": "ad-lib-words",
+      "kind": "ad-lib",
+      "language": "en-US",
+      "expected": 16,
+      "detailed": {
+        "pass": true,
+        "position": 16
+      },
+      "classic": {
+        "pass": true,
+        "position": 16
+      },
+      "agree": true
+    },
+    {
+      "name": "retake-previous-sentence",
+      "kind": "retake",
+      "language": "en-US",
+      "expected": 8,
+      "detailed": {
+        "pass": true,
+        "position": 8
+      },
+      "classic": {
+        "pass": true,
+        "position": 8
+      },
+      "agree": true
+    },
+    {
+      "name": "misheard-words",
+      "kind": "asr-error",
+      "language": "en-US",
+      "expected": 28,
+      "detailed": {
+        "pass": true,
+        "position": 28
+      },
+      "classic": {
+        "pass": true,
+        "position": 28
+      },
+      "agree": true
+    },
+    {
+      "name": "cue-words-never-matched",
+      "kind": "cue",
+      "language": "en-US",
+      "expected": 8,
+      "detailed": {
+        "pass": true,
+        "position": 8
+      },
+      "classic": {
+        "pass": true,
+        "position": 8
+      },
+      "agree": true
+    },
+    {
+      "name": "persian-read-through",
+      "kind": "persian",
+      "language": "fa-IR",
+      "expected": 52,
+      "detailed": {
+        "pass": true,
+        "position": 52
+      },
+      "classic": {
+        "pass": true,
+        "position": 52
+      },
+      "agree": true
+    },
+    {
+      "name": "persian-as-recognizer-writes-it",
+      "kind": "persian",
+      "language": "fa-IR",
+      "expected": 38,
+      "detailed": {
+        "pass": true,
+        "position": 38
+      },
+      "classic": {
+        "pass": true,
+        "position": 38
+      },
+      "agree": true
+    },
+    {
+      "name": "persian-english-mixed",
+      "kind": "persian",
+      "language": "fa-IR",
+      "expected": 20,
+      "detailed": {
+        "pass": true,
+        "position": 20
+      },
+      "classic": {
+        "pass": true,
+        "position": 20
+      },
+      "agree": true
+    },
+    {
+      "name": "silence-never-moves",
+      "kind": "pause",
+      "language": "en-US",
+      "expected": -1,
+      "detailed": {
+        "pass": true,
+        "position": -1
+      },
+      "classic": {
+        "pass": true,
+        "position": -1
+      },
+      "agree": true
+    }
+  ]
+}

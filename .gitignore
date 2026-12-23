@@ -28,3 +28,6 @@ dist-ssr
 
 # Raw recordings and slides for the README media, kept out of git and the app
 /media-raw
+
+# Python test harness
+__pycache__/

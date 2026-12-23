@@ -9,6 +9,11 @@
 import { splitCards } from '../../src/lib/cards'
 import { splitWords } from '../../src/lib/segment'
 import { normalize, nextPosition } from '../../src/lib/matcher'
+import { align } from '../../src/lib/alignment'
+
+// Which engine drives the scenario: the app's detailed one, or the simple
+// matcher kept as its fallback
+export type Engine = 'align' | 'classic'
 
 export interface Utterance {
     text: string
@@ -69,9 +74,15 @@ export function wordAt(script: string, language: string, word: string, occurrenc
     throw new Error(`"${word}" #${occurrence} is not in the script`)
 }
 
+// One transcript update through the chosen engine
+function step(engine: Engine, words: string[], spoken: string[], current: number): number {
+    if (engine === 'classic') return nextPosition(words, spoken, current)
+    return align(words, spoken, current).position
+}
+
 // Feeds every utterance the way the app does: each partial grows word by word,
 // and a pause starts a new utterance
-export function runScenario(scenario: Scenario): Result {
+export function runScenario(scenario: Scenario, engine: Engine = 'align'): Result {
     const words = scriptWords(scenario.script, scenario.language)
     let position = -1
     const steps: Step[] = []
@@ -79,7 +90,7 @@ export function runScenario(scenario: Scenario): Result {
         const spoken = splitWords(utterance.text, scenario.language).map(normalize).filter(Boolean)
         for (let n = 1; n <= spoken.length; n++) {
             const before = position
-            position = nextPosition(words, spoken.slice(0, n), before)
+            position = step(engine, words, spoken.slice(0, n), before)
             if (position !== before) steps.push({ utterance: index, partial: n, position })
         }
     })

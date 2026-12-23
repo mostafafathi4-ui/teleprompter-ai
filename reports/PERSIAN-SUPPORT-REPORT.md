@@ -33,11 +33,28 @@ window is untouched, and the text inherits `direction: rtl`. Text alignment uses
 CSS `start`/`center` instead of hard `left`, so a left-aligned setting follows
 the reading side.
 
+## Persian speech result (level B/C)
+
+`src-tauri/tests/fixtures/fa-IR.wav` (Piper `fa_IR-amir-medium`, 9.5 s) decoded
+with `vosk-model-small-fa-0.42` (official, 97 MB unpacked):
+
+| Run | WER | CER |
+|---|---|---|
+| plain model | 34.5 % | 21.9 % |
+| limited to the script's words (what the app sends) | **20.7 %** | 15.4 % |
+
+Heard: «سلام به همه امروز نشان نشان دهم که چطور زمان تحویل را نصف کردیم …»
+(the two «نشان» and the misheard ending «کردیم» for «می‌دادیم» are the errors).
+The marker reached word 29 of 31. Details: `reports/SPEECH-TESTS.md`,
+`scripts/asr/transcripts/fa-IR.json`.
+
+This is synthetic speech. It shows the Persian chain works end to end; it is
+**not** a measure of how well a person is recognized.
+
 ## What is not finished
 
-1. **No Persian ASR result.** Vosk could not be run here (no Rust toolchain, no
-   model download), so there is no WER/CER number. The model's published WER is
-   in `ALIGNMENT-RESEARCH.md`; that is the model author's claim, not a result of
+1. **No human Persian speaker was recorded.** The model's published WER is in
+   `ALIGNMENT-RESEARCH.md`; that is the model author's claim, not a result of
    this project.
 2. **Interface direction.** Persian interface strings are translated, but the
    window layout (toolbar, panels) is still laid out left to right. This is a

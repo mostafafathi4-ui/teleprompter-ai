@@ -1,46 +1,62 @@
 # Final release report
 
-**Status: not a release.** The code in this branch is checked and buildable, but
-the mission's release gate needs a Windows installer, a real Vosk run and UI
-tests. None of those can happen in this Linux sandbox. Below is exactly what is
-done and what is not.
+**Status: not a release.** The code is checked and builds, but the mission's
+release gate needs a Windows installer and a run of the installed app. That
+cannot happen in this Linux sandbox. Below is exactly what is done, what was
+measured, and what is not.
 
 ## Done, with evidence
 
 | Item | Evidence |
 |---|---|
-| Baseline fixed and measured | `reports/BASELINE-REPORT.md`: 141 unit tests, tsc, eslint, prettier, `vite build` — all pass |
+| Baseline fixed and measured | `reports/BASELINE-REPORT.md` |
 | Source audited | `reports/SOURCE-AUDIT.md` |
-| Alignment harness (level A) | `scripts/align/`, 14 scenarios, 16 tests, JSON + Markdown report |
-| Matcher latency measured | `scripts/align/bench.test.ts`, `reports/TEST-RESULTS/bench-report.json` |
-| Algorithm research and decision | `reports/ALIGNMENT-RESEARCH.md`, decisions D-004…D-008 |
-| Persian interface | `src/i18n/fa.ts`, `src/i18n/fa.test.ts`, selectable in settings |
-| Right-to-left script text | `src/lib/direction.ts`, `src/lib/direction.test.ts`, applied in `src/App.tsx` |
+| Alignment harness (level A) | `scripts/align/`, 14 scenarios, `reports/TEST-RESULTS/align-report.md` |
+| New alignment engine | `src/lib/alignment.ts`; design and limits in `reports/ALIGNMENT-ENGINE.md` |
+| Shadow comparison, new engine vs old | `scripts/align/shadow.test.ts`, `reports/TEST-RESULTS/shadow-report.json` |
+| Transcript stream: pause, repeated final, late partial | `src/lib/utterance.ts`, `scripts/align/stream.test.ts` |
+| Matcher latency at 500–10 000 tokens | `reports/TEST-RESULTS/bench-report.json` |
+| Short soak run | `reports/TEST-RESULTS/soak-report.json` |
+| Real Vosk on real WAV, three languages | `scripts/asr/`, `reports/SPEECH-TESTS.md`, `reports/TEST-RESULTS/speech-chain-report.md` |
+| Persian interface | `src/i18n/fa.ts`, selectable in settings |
+| Right-to-left script text | `src/lib/direction.ts`, applied in `src/App.tsx` |
 | Cue text shown but never matched | `src/lib/cards.ts`, `src/lib/cue.test.ts` |
-| Persian normalization extended | tatweel stripped; alef forms, harakat, yeh/kaf, digits covered by `src/lib/persian.test.ts` |
-| No new dependency, no new license duty | `reports/THIRD-PARTY-NOTICES.md` |
+| Persian normalization extended | `src/lib/matcher.ts`, `src/lib/persian.test.ts` |
+| No new runtime dependency | `reports/THIRD-PARTY-NOTICES.md` |
 
-Final numbers from this branch: **174 unit tests** and **16 harness tests** pass;
-`tsc --noEmit`, `eslint`, `prettier --check` and `pnpm build` exit 0.
+Measured in this branch: script-vocabulary WER — English 13.8 %, Spanish
+20.0 %, Persian 20.7 % — on **synthetic** speech of the fixture scripts. The
+matcher follows all three recordings to their end (Persian stops two tokens
+early because the recognizer misheard the last word). The matcher costs
+0.004–0.02 ms per update on the local path; the whole-script skip search costs
+2.3 ms at 10 000 tokens.
 
 ## Not done, and why
 
 | Missing | Blocks | Why |
 |---|---|---|
-| `cargo test`, `cargo check`, `src-tauri/tests` | ASR path verification | no Rust toolchain installed |
-| Installer (MSI/NSIS) and install test | release | no Windows, no WebView2, no Tauri bundler target |
+| `cargo test`, `src-tauri/tests` | Rust path verification | needs `libglib-2.0`, `libgtk-3`, `libwebkit2gtk-4.1`; the sandbox blocks `apt-get`. Log: `TEST-RESULTS/cargo-test.md` |
+| Installer (MSI/NSIS), install test | release | no Windows, no WebView2, no bundler target |
 | Window, capture-exclusion, microphone permission tests | release | no Windows display, no microphone |
-| Vosk run on WAV, Persian WER/CER | ASR quality claims | no toolchain, no model download |
-| 30–60 minute soak test | stability claims | needs the running desktop app |
-| Interface layout mirrored for RTL | polish | could not be looked at; flipping untested layout is riskier than leaving it |
+| Human speech, human WER | honest accuracy claim | all recordings are synthetic |
+| 30–60 minute soak | stability claim | only a 3-minute soak was run here |
+| Phase 9 error recovery (Rust paths, settings migration) | robustness | code cannot be compiled or run here, so no change was made blind |
+| Interface layout mirrored for RTL | polish | flipping an unviewed layout is riskier than leaving it |
 
 ## How to check this work yourself
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm test              # 174 tests
-pnpm test:align        # 16 scenario tests, writes reports/TEST-RESULTS/align-report.md
+pnpm test              # all unit and harness tests
+pnpm test:align        # scenario harness, writes reports/TEST-RESULTS/align-report.md
 pnpm build             # frontend build
+
+# the speech chain, with the official small models unpacked in /tmp/models
+python3 scripts/asr/run_asr.py --models /tmp/models
+npx vitest run scripts/asr
+
+# the long soak (minutes)
+SOAK=1 ALIGN_REPORT=1 SOAK_MINUTES=3 npx vitest run scripts/align/soak.test.ts
 ```
 
 On Windows, with Rust and the Tauri prerequisites:
@@ -49,5 +65,5 @@ On Windows, with Rust and the Tauri prerequisites:
 pnpm tauri build
 ```
 
-Then the remaining gate items — installer, microphone, window behaviour, capture
-exclusion, offline model run — can be tested as the plan requires.
+Then the remaining gate items — installer, microphone, window behaviour,
+capture exclusion, offline model run — can be tested as the plan requires.

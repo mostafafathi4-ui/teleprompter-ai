@@ -1,0 +1,233 @@
+{
+    "language": "es-ES",
+    "model": "vosk-model-small-es-0.42",
+    "modelDir": "/tmp/models/vosk-model-small-es-0.42",
+    "wav": "src-tauri/tests/fixtures/es-ES.wav",
+    "wavSha256": "310b834b9432ee0231e85cc221582e725e06779c984129f057b140e9c8b6fc5e",
+    "seconds": 9.4,
+    "script": "Buenos días a todos. Hoy les quiero mostrar cómo redujimos a la mitad nuestros tiempos de entrega. Todo empezó con una pregunta muy simple: ¿dónde estábamos perdiendo tiempo de verdad?",
+    "plain": {
+        "utterances": [
+            {
+                "text": "buenos",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos pues",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega todo",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega todo empezó",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega todo empezó con",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega todo empezó con una",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega todo empezó con una pregunta",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega todo empezó con una pregunta muy",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple donde",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple donde estábamos",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple donde estábamos perdiendo",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple donde estábamos perdiendo tiempo",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple donde estábamos perdiendo tiempo de",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple donde estábamos perdiendo tiempo de verdad",
+                "isFinal": true
+            }
+        ],
+        "text": "buenos días a todos hoy les quiero mostrar cómo reducimos á la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple donde estábamos perdiendo tiempo de verdad",
+        "wer": 0.2333,
+        "cer": 0.071,
+        "words": 30
+    },
+    "guided": {
+        "utterances": [
+            {
+                "text": "buenos",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo simple",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo mostrar",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo empezó",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo empezó con una",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo empezó con una pregunta",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo empezó con una pregunta muy",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple dónde",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple dónde estábamos",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple dónde estábamos perdiendo",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple dónde estábamos perdiendo tiempo",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple dónde estábamos perdiendo tiempo de",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple dónde estábamos perdiendo tiempo de verdad",
+                "isFinal": false
+            },
+            {
+                "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple dónde estábamos perdiendo tiempo de verdad",
+                "isFinal": true
+            }
+        ],
+        "text": "buenos días a todos hoy les quiero mostrar cómo a la mitad nuestros tiempos de entrega todo empezó con una pregunta muy simple dónde estábamos perdiendo tiempo de verdad",
+        "wer": 0.2,
+        "cer": 0.1097,
+        "words": 30
+    }
+}

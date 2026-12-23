@@ -1,22 +1,35 @@
 {
-  "runs": 500,
-  "unit": "ms per nextPosition call",
-  "results": [
+  "runs": 300,
+  "unit": "ms per call",
+  "note": "Shared container, 2 cores, no real-time audio. Indicative only.",
+  "matcher": [
     {
       "tokens": 500,
-      "milliseconds": 0.02
+      "classic": 0.0188,
+      "detailed": 0.1691,
+      "detailedLocal": 0.0144
     },
     {
       "tokens": 2000,
-      "milliseconds": 0.0076
+      "classic": 0.0053,
+      "detailed": 0.4153,
+      "detailedLocal": 0.0078
     },
     {
       "tokens": 5000,
-      "milliseconds": 0.0082
+      "classic": 0.0031,
+      "detailed": 1.3489,
+      "detailedLocal": 0.006
     },
     {
       "tokens": 10000,
-      "milliseconds": 0.0036
+      "classic": 0.0071,
+      "detailed": 2.2574,
+      "detailedLocal": 0.0042
     }
-  ]
+  ],
+  "preparation": {
+    "splitWords": 0.0235,
+    "normalizePerWord": 0.0321
+  }
 }

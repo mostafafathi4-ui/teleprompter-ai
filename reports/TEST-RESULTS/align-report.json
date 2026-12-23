@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T22:14:55.619Z",
-  "commit": "7eb2231",
+  "generatedAt": "2026-12-23T23:02:26.427Z",
+  "commit": "0fe3e43",
   "level": "A (text in, position out; the real matcher, no ASR)",
   "scenarios": 14,
   "passed": 14,
@@ -15,8 +15,8 @@
       "position": 64,
       "scriptWords": 65,
       "backwards": 0,
-      "maxJump": 1,
-      "steps": 65
+      "maxJump": 2,
+      "steps": 64
     },
     {
       "name": "read-in-sentences",
@@ -27,8 +27,8 @@
       "position": 64,
       "scriptWords": 65,
       "backwards": 0,
-      "maxJump": 1,
-      "steps": 65
+      "maxJump": 2,
+      "steps": 60
     },
     {
       "name": "short-pause-keeps-position",
@@ -39,8 +39,8 @@
       "position": 14,
       "scriptWords": 65,
       "backwards": 0,
-      "maxJump": 1,
-      "steps": 15
+      "maxJump": 2,
+      "steps": 14
     },
     {
       "name": "repeated-phrase-does-not-jump",
@@ -51,7 +51,7 @@
       "position": 36,
       "scriptWords": 65,
       "backwards": 0,
-      "maxJump": 20,
+      "maxJump": 32,
       "steps": 6
     },
     {
@@ -63,8 +63,8 @@
       "position": 2,
       "scriptWords": 65,
       "backwards": 0,
-      "maxJump": 1,
-      "steps": 3
+      "maxJump": 2,
+      "steps": 2
     },
     {
       "name": "skipped-words",
@@ -75,8 +75,8 @@
       "position": 28,
       "scriptWords": 65,
       "backwards": 0,
-      "maxJump": 3,
-      "steps": 25
+      "maxJump": 4,
+      "steps": 21
     },
     {
       "name": "ad-lib-words",
@@ -87,8 +87,8 @@
       "position": 16,
       "scriptWords": 65,
       "backwards": 0,
-      "maxJump": 1,
-      "steps": 17
+      "maxJump": 2,
+      "steps": 14
     },
     {
       "name": "retake-previous-sentence",
@@ -99,8 +99,8 @@
       "position": 8,
       "scriptWords": 65,
       "backwards": 1,
-      "maxJump": 1,
-      "steps": 24
+      "maxJump": 2,
+      "steps": 23
     },
     {
       "name": "misheard-words",
@@ -111,8 +111,8 @@
       "position": 28,
       "scriptWords": 65,
       "backwards": 0,
-      "maxJump": 2,
-      "steps": 27
+      "maxJump": 3,
+      "steps": 22
     },
     {
       "name": "cue-words-never-matched",
@@ -123,8 +123,8 @@
       "position": 8,
       "scriptWords": 9,
       "backwards": 0,
-      "maxJump": 3,
-      "steps": 7
+      "maxJump": 5,
+      "steps": 5
     },
     {
       "name": "persian-read-through",
@@ -135,8 +135,8 @@
       "position": 52,
       "scriptWords": 53,
       "backwards": 0,
-      "maxJump": 1,
-      "steps": 53
+      "maxJump": 2,
+      "steps": 52
     },
     {
       "name": "persian-as-recognizer-writes-it",
@@ -147,8 +147,8 @@
       "position": 38,
       "scriptWords": 53,
       "backwards": 0,
-      "maxJump": 17,
-      "steps": 23
+      "maxJump": 18,
+      "steps": 21
     },
     {
       "name": "persian-english-mixed",
@@ -159,8 +159,8 @@
       "position": 20,
       "scriptWords": 21,
       "backwards": 0,
-      "maxJump": 1,
-      "steps": 21
+      "maxJump": 2,
+      "steps": 20
     },
     {
       "name": "silence-never-moves",

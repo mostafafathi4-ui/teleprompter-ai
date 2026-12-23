@@ -1,0 +1,245 @@
+{
+    "language": "en-US",
+    "model": "vosk-model-small-en-us-0.15",
+    "modelDir": "/tmp/models/vosk-model-small-en-us-0.15",
+    "wav": "src-tauri/tests/fixtures/en-US.wav",
+    "wavSha256": "f0c2156b724f9ec1fa4b1d5a025380b75c897b194179ee04173362134d7bee17",
+    "seconds": 11.38,
+    "script": "Good morning everyone. Today I want to show you how we cut our delivery times in half. It started with a simple question: where were we actually losing time?",
+    "plain": {
+        "utterances": [
+            {
+                "text": "good morning",
+                "isFinal": false
+            },
+            {
+                "text": "good morning everyone",
+                "isFinal": false
+            },
+            {
+                "text": "good morning everyone",
+                "isFinal": true
+            },
+            {
+                "text": "to",
+                "isFinal": false
+            },
+            {
+                "text": "today i",
+                "isFinal": false
+            },
+            {
+                "text": "today i want",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we cut",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we cut our",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we cut our delivery",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we cut our delivery times",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we cut our delivery times in",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we cut our delivery times in have",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we cut our delivery times in half",
+                "isFinal": true
+            },
+            {
+                "text": "it",
+                "isFinal": false
+            },
+            {
+                "text": "it started",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question where",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question where where we",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question where where we actually",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question where where we actually losing",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question where where we actually losing time",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question where where we actually losing time",
+                "isFinal": true
+            }
+        ],
+        "text": "good morning everyone today i want to show you how we cut our delivery times in half it started with a simple question where where we actually losing time",
+        "wer": 0.1724,
+        "cer": 0.0698,
+        "words": 29
+    },
+    "guided": {
+        "utterances": [
+            {
+                "text": "good",
+                "isFinal": false
+            },
+            {
+                "text": "good morning",
+                "isFinal": false
+            },
+            {
+                "text": "good morning everyone",
+                "isFinal": false
+            },
+            {
+                "text": "good morning everyone",
+                "isFinal": true
+            },
+            {
+                "text": "today",
+                "isFinal": false
+            },
+            {
+                "text": "today i",
+                "isFinal": false
+            },
+            {
+                "text": "today i want",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we cut",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we cut our delivery",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we cut our delivery times",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we cut our delivery times in",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we cut our delivery times in half",
+                "isFinal": false
+            },
+            {
+                "text": "today i want to show you how we cut our delivery times in half",
+                "isFinal": true
+            },
+            {
+                "text": "it",
+                "isFinal": false
+            },
+            {
+                "text": "it started",
+                "isFinal": false
+            },
+            {
+                "text": "it started with",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question where",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question where were",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question where were we",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question where were we actually",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question where were we actually losing",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question where were we actually losing time",
+                "isFinal": false
+            },
+            {
+                "text": "it started with a simple question where were we actually losing time",
+                "isFinal": true
+            }
+        ],
+        "text": "good morning everyone today i want to show you how we cut our delivery times in half it started with a simple question where were we actually losing time",
+        "wer": 0.1379,
+        "cer": 0.062,
+        "words": 29
+    }
+}

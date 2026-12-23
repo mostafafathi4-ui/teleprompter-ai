@@ -9,6 +9,10 @@ script, and `src/lib/matcher.test.ts` replays what Vosk returned for them.
 - `es-ES.wav`: [Piper](https://github.com/rhasspy/piper) with the
   `es_ES-davefx-medium` voice, resampled from 22.05 kHz to 16 kHz.
 
+- `fa-IR.wav`: [Piper](https://github.com/rhasspy/piper) with the
+  `fa_IR-amir-medium` voice, generated at 22.05 kHz and resampled to 16 kHz
+  by `scripts/asr/say.py`, which also documents the command.
+
 To add a language: synthesize its script the same way, save the pair here,
 add the model to `scripts/fetch-speech-models.ps1` if needed, and run the
 tests; CI fetches the models for every recording in this folder.

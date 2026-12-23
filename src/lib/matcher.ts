@@ -45,7 +45,7 @@ export function normalize(word: string): string {
 
 // How distinctive a word is: an ideograph or syllable block carries about as
 // much as three Latin letters, so short CJK words are not discarded as noise
-function weight(normalized: string): number {
+export function weight(normalized: string): number {
     let w = 0
     for (const ch of normalized) w += CJK.test(ch) ? 3 : 1
     return w
