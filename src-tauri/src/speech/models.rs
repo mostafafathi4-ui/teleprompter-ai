@@ -18,6 +18,7 @@ pub fn model_name(language: &str) -> Option<&'static str> {
         "ja-JP" => "vosk-model-small-ja-0.22",
         "zh-CN" => "vosk-model-small-cn-0.22",
         "ko-KR" => "vosk-model-small-ko-0.22",
+        "fa-IR" => "vosk-model-small-fa-0.42",
         _ => return None,
     })
 }
