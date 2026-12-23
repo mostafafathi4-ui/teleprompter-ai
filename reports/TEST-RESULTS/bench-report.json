@@ -1,0 +1,22 @@
+{
+  "runs": 500,
+  "unit": "ms per nextPosition call",
+  "results": [
+    {
+      "tokens": 500,
+      "milliseconds": 0.02
+    },
+    {
+      "tokens": 2000,
+      "milliseconds": 0.0076
+    },
+    {
+      "tokens": 5000,
+      "milliseconds": 0.0082
+    },
+    {
+      "tokens": 10000,
+      "milliseconds": 0.0036
+    }
+  ]
+}

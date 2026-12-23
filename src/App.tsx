@@ -31,12 +31,14 @@ import { openSettings } from './lib/openSettings'
 import { LANGUAGES } from './constants/languages'
 import { useClassicMode } from './hooks/useClassicMode'
 import { I18nProvider, getMessages } from './i18n'
+import { textDirection } from './lib/direction'
 
 function App() {
     const settings = useSettings()
     const { language, titleBarVisible, titleBarPosition, bgColor } = settings
     const t = getMessages(settings.uiLanguage)
     const script = useScript(language, t.sampleScript)
+    const scriptDirection = textDirection(language)
     const { content, currentWordIndex, currentCard } = script
     const [toolbarVisible, setToolbarVisible] = useState(false)
     const [titleBarHeight, setTitleBarHeight] = useState(0)
@@ -207,32 +209,38 @@ function App() {
                         bottom={statusBottom - 2}
                     />
 
-                    <Canvas
-                        cards={script.cards}
-                        currentCard={currentCard}
-                        currentWordIndex={currentWordIndex}
-                        heard={script.heard}
-                        // The clicked word becomes the next one to read
-                        onContinueFrom={(index) => script.jumpTo(index - 1)}
-                        onEditAt={editAt}
-                        isListening={isSpeechActive}
-                        editCaret={editCaret}
-                        content={content}
-                        isEditing={isEditing}
-                        onContentChange={script.setContent}
-                        onEditStart={() => editAt(null)}
-                        onEditEnd={() => setIsEditing(false)}
-                        fontSize={settings.fontSize}
-                        textColor={displayTextColor}
-                        seen={colors.seen}
-                        readingLine={settings.readingLine}
-                        scrolling={settings.scrolling}
-                        classic={classic}
-                        typography={settings.typography}
-                        titleBarHeight={titleBarRoom}
-                        bottomInset={bottomInset}
-                        titleBarPosition={titleBarPosition}
-                    />
+                    {/* The script's own language decides its direction, not the
+                        interface language; display: contents keeps the layout */}
+                    <div
+                        dir={scriptDirection}
+                        style={{ display: 'contents' }}>
+                        <Canvas
+                            cards={script.cards}
+                            currentCard={currentCard}
+                            currentWordIndex={currentWordIndex}
+                            heard={script.heard}
+                            // The clicked word becomes the next one to read
+                            onContinueFrom={(index) => script.jumpTo(index - 1)}
+                            onEditAt={editAt}
+                            isListening={isSpeechActive}
+                            editCaret={editCaret}
+                            content={content}
+                            isEditing={isEditing}
+                            onContentChange={script.setContent}
+                            onEditStart={() => editAt(null)}
+                            onEditEnd={() => setIsEditing(false)}
+                            fontSize={settings.fontSize}
+                            textColor={displayTextColor}
+                            seen={colors.seen}
+                            readingLine={settings.readingLine}
+                            scrolling={settings.scrolling}
+                            classic={classic}
+                            typography={settings.typography}
+                            titleBarHeight={titleBarRoom}
+                            bottomInset={bottomInset}
+                            titleBarPosition={titleBarPosition}
+                        />
+                    </div>
 
                     <ModelDownloadCard
                         language={LANGUAGES.find((l) => l.value === language)?.name ?? language}

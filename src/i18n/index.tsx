@@ -8,6 +8,7 @@ import { pt } from './pt'
 import { ja } from './ja'
 import { zh } from './zh'
 import { ko } from './ko'
+import { fa } from './fa'
 
 // Interface languages, listed by their own name in the settings
 export const UI_LANGUAGES = [
@@ -20,6 +21,7 @@ export const UI_LANGUAGES = [
     { name: '日本語', value: 'ja', messages: ja },
     { name: '中文', value: 'zh', messages: zh },
     { name: '한국어', value: 'ko', messages: ko },
+    { name: 'فارسی', value: 'fa', messages: fa },
 ] as const
 
 export type UiLanguage = (typeof UI_LANGUAGES)[number]['value']

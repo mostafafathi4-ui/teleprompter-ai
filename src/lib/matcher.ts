@@ -38,10 +38,9 @@ function unifyLetters(word: string): string {
 }
 
 export function normalize(word: string): string {
-    return unifyLetters(word.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')).replace(
-        /[^\p{L}\p{N}]/gu,
-        '',
-    )
+    return unifyLetters(word.toLowerCase().normalize('NFD').replace(/\p{M}/gu, ''))
+        .replace(/\u0640/g, '')
+        .replace(/[^\p{L}\p{N}]/gu, '')
 }
 
 // How distinctive a word is: an ideograph or syllable block carries about as

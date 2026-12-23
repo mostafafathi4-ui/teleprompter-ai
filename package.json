@@ -9,6 +9,7 @@
         "build": "tsc && vite build",
         "preview": "vite preview",
         "test": "vitest run",
+        "test:align": "ALIGN_REPORT=1 vitest run scripts/align",
         "tauri": "tauri",
         "format": "prettier --write src",
         "format:check": "prettier --check src",

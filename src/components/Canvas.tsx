@@ -144,7 +144,9 @@ export default function Canvas({
         fontFamily: FONTS[typography.font],
         fontWeight: typography.weight,
         lineHeight: typography.lineHeight,
-        textAlign: typography.align,
+        // "start" follows the text direction set around the canvas, so a
+        // Persian script is not pushed to the left edge
+        textAlign: typography.align === 'left' ? 'start' : typography.align,
         maxWidth: `${typography.width}%`,
         marginLeft: 'auto',
         marginRight: 'auto',
