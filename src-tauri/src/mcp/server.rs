@@ -198,7 +198,7 @@ fn tools() -> Value {
                     "clickThrough": { "type": "boolean", "description": "Let clicks pass through the window to the app behind it" },
                     "speechLanguage": {
                         "type": "string",
-                        "enum": ["es-ES", "en-US", "fr-FR", "de-DE", "it-IT", "pt-BR", "ja-JP", "zh-CN", "ko-KR"],
+                        "enum": ["es-ES", "en-US", "fr-FR", "de-DE", "it-IT", "pt-BR", "ja-JP", "zh-CN", "ko-KR", "fa-IR"],
                         "description": "Language the speaker will speak in",
                     },
                 },
