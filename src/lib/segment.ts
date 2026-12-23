@@ -15,11 +15,19 @@ function getSegmenter(language: string): Intl.Segmenter {
     return segmenter
 }
 
+// The zero-width non-joiner joins two parts of one Persian word without a
+// space, and a recognizer writes that word as two words. Splitting on it here
+// keeps the script and the speech lined up; the text on screen is untouched.
+function textForSegments(text: string, language: string): string {
+    return language.startsWith('fa') ? text.replace(/\u200c/g, ' ') : text
+}
+
 // Splits text into words and the gaps between them. Uses the locale-aware
 // segmenter so languages written without spaces (Japanese, Chinese) still
 // get word boundaries.
 export function segmentText(text: string, language: string): Segment[] {
     let index = 0
+    text = textForSegments(text, language)
     if (typeof Intl.Segmenter !== 'function') {
         return text
             .split(/(\s+)/)

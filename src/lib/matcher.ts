@@ -12,12 +12,36 @@ const NEAR = 3
 // How far back a mistaken jump can be undone (about a line and a half)
 const BACKTRACK = 20
 
+// One letter, more than one shape: Persian and Arabic write yeh, kaf and heh in
+// several forms, and a script and a recognizer rarely pick the same one
+const LETTER_FORMS: Record<string, string> = {
+    '\u064A': '\u06CC',
+    '\u0649': '\u06CC',
+    '\u0626': '\u06CC',
+    '\u0643': '\u06A9',
+    '\u0629': '\u0647',
+    '\u06C0': '\u0647',
+    '\u0624': '\u0648',
+    // Persian and Arabic-Indic digits are the same numbers as Latin ones
+    ...Object.fromEntries(
+        [
+            ...'\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9',
+            ...'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669',
+        ].map((digit, i) => [digit, String(i % 10)]),
+    ),
+}
+
+function unifyLetters(word: string): string {
+    let out = ''
+    for (const ch of word) out += LETTER_FORMS[ch] ?? ch
+    return out
+}
+
 export function normalize(word: string): string {
-    return word
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/\p{M}/gu, '')
-        .replace(/[^\p{L}\p{N}]/gu, '')
+    return unifyLetters(word.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')).replace(
+        /[^\p{L}\p{N}]/gu,
+        '',
+    )
 }
 
 // How distinctive a word is: an ideograph or syllable block carries about as

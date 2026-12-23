@@ -8,4 +8,5 @@ export const LANGUAGES = [
     { label: 'JA', value: 'ja-JP', name: '日本語' },
     { label: 'ZH', value: 'zh-CN', name: '中文' },
     { label: 'KO', value: 'ko-KR', name: '한국어' },
+    { label: 'FA', value: 'fa-IR', name: 'فارسی' },
 ] as const

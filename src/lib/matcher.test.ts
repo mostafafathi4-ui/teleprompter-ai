@@ -35,6 +35,24 @@ describe('normalize', () => {
         expect(normalize('天気')).toBe('天気')
         expect(normalize('안녕')).not.toBe('')
     })
+
+    it('reads the Arabic forms of Persian letters as one letter', () => {
+        expect(normalize('كتاب')).toBe(normalize('کتاب'))
+        expect(normalize('مي')).toBe(normalize('می'))
+        expect(normalize('مدرسة')).toBe(normalize('مدرسه'))
+    })
+
+    it('turns Persian and Arabic-Indic digits into the same numbers', () => {
+        expect(normalize('۱۳۹۹')).toBe('1399')
+        expect(normalize('١٤٠٠')).toBe('1400')
+    })
+})
+
+describe('splitWords', () => {
+    it('splits a Persian word at its zero-width non-joiner, like the recognizer writes it', () => {
+        expect(splitWords('می‌خواهم', 'fa-IR')).toEqual(['می', 'خواهم'])
+        expect(splitWords('می خواهم', 'fa-IR')).toEqual(['می', 'خواهم'])
+    })
 })
 
 describe('similar', () => {
@@ -174,5 +192,30 @@ describe('nextPosition', () => {
             'ja-JP',
         )
         expect(current).toBe(last)
+    })
+
+    it('follows Persian read through', () => {
+        const script = 'سلام به همه. امروز می‌خواهم نشان دهم که چطور زمان تحویل را نصف کردیم.'
+        const { current, last } = readAloud(script, [script], 'fa-IR')
+        expect(current).toBe(last)
+    })
+
+    // The recognizer writes the halves of a Persian word apart and does not pick
+    // the same shape of yeh and kaf as the person who typed the script
+    it('follows Persian written the way the recognizer writes it', () => {
+        const script = 'سلام به همه. امروز می‌خواهم نشان دهم که چطور زمان تحویل را نصف كرديم.'
+        const { current, last } = readAloud(
+            script,
+            ['سلام به همه', 'امروز می خواهم نشان دهم که چطور زمان تحویل را نصف کردیم'],
+            'fa-IR',
+        )
+        expect(current).toBe(last)
+    })
+
+    it('does not jump ahead to a repeated Persian word', () => {
+        const script = 'با برنامه شروع می‌کنیم. بعد بودجه. و بعد دوباره برنامه، با جزئیات.'
+        const scriptWords = words(script, 'fa-IR')
+        const at = readAloud(script, ['با برنامه'], 'fa-IR').current
+        expect(scriptWords[at]).toBe('برنامه')
     })
 })
