@@ -1,0 +1,18 @@
+name: Fix plan line
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix arrow direction on line 469
+        run: |
+          python3 -c "p='VOCAL_PERSONAL_EDITION_MASTER_PLAN.md'; s=open(p,encoding='utf-8').read(); open(p,'w',encoding='utf-8').write(s.replace('\\u2190','\\u2192'))"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "docs: fix arrow direction in plan pipeline line"
+          git push
