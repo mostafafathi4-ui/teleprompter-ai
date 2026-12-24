@@ -45,11 +45,17 @@ pub fn plain_path(path: PathBuf) -> PathBuf {
     }
 }
 
-/// Folder of the model if it is installed in `dir`
+/// Whether a folder holds a whole Vosk model. Every model ships an acoustic
+/// model and its configuration; a download that stopped halfway, a failed
+/// unpack or a folder cut short by a full disk has neither.
+pub fn valid_model_dir(dir: &Path) -> bool {
+    dir.join("am").is_dir() && dir.join("conf").is_dir()
+}
+
+/// Folder of the model if it is installed in `dir` and complete
 pub fn installed_model(dir: &Path, language: &str) -> Option<PathBuf> {
     let path = dir.join(model_name(language)?);
-    // Every Vosk model ships an acoustic model folder
-    path.join("am").exists().then_some(path)
+    valid_model_dir(&path).then_some(path)
 }
 
 /// The model for a language, whether it shipped with the app (English) or
@@ -93,16 +99,42 @@ pub async fn download_speech_model(app: AppHandle, language: String) -> Result<(
         .map_err(|e| e.to_string())?
 }
 
+/// How many times a download is tried before the user is told it failed
+const ATTEMPTS: usize = 2;
+
 fn download(app: &AppHandle, language: &str) -> Result<(), String> {
     let name = model_name(language).ok_or("Unsupported language")?;
     if find_model(app, language)?.is_some() {
         return Ok(());
     }
     let dir = models_dir(app)?;
-    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    std::fs::create_dir_all(&dir).map_err(|e| format!("model-folder: {e}"))?;
 
+    // A lost connection or a server that dropped the file is worth one more
+    // try before the download card offers the user a retry
+    let mut last = String::new();
+    for attempt in 1..=ATTEMPTS {
+        match fetch_zip(app, language, name, &dir) {
+            Ok(()) => return Ok(()),
+            Err(error) => {
+                last = error;
+                if attempt < ATTEMPTS {
+                    std::thread::sleep(std::time::Duration::from_secs(2));
+                }
+            }
+        }
+    }
+    Err(last)
+}
+
+/// Fetches the model's zip, unpacks it next to the final folder, checks that it
+/// is whole, and only then puts it in place, so an interrupted or damaged
+/// download never replaces a working model and never looks installed
+fn fetch_zip(app: &AppHandle, language: &str, name: &str, dir: &Path) -> Result<(), String> {
     let url = format!("https://alphacephei.com/vosk/models/{name}.zip");
-    let response = ureq::get(&url).call().map_err(|e| e.to_string())?;
+    let response = ureq::get(&url)
+        .call()
+        .map_err(|e| format!("download: {e}"))?;
     let total = response
         .headers()
         .get("content-length")
@@ -114,7 +146,9 @@ fn download(app: &AppHandle, language: &str) -> Result<(), String> {
     let mut buffer = [0u8; 64 * 1024];
     let mut last_report = 0u64;
     loop {
-        let read = reader.read(&mut buffer).map_err(|e| e.to_string())?;
+        let read = reader
+            .read(&mut buffer)
+            .map_err(|e| format!("download: {e}"))?;
         if read == 0 {
             break;
         }
@@ -133,18 +167,31 @@ fn download(app: &AppHandle, language: &str) -> Result<(), String> {
             );
         }
     }
+    // A file shorter than the server announced was cut off mid-transfer
+    if total > 0 && bytes.len() as u64 != total {
+        return Err("download-incomplete".to_string());
+    }
 
-    // Unpack next to the final folder and move it in place once complete, so
-    // an interrupted download never looks installed
     let staging = dir.join(format!(".{name}.partial"));
     let _ = std::fs::remove_dir_all(&staging);
     zip::ZipArchive::new(std::io::Cursor::new(bytes))
-        .map_err(|e| e.to_string())?
+        .map_err(|e| format!("download-unreadable: {e}"))?
         .extract(&staging)
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| {
+            let _ = std::fs::remove_dir_all(&staging);
+            format!("download-unreadable: {e}")
+        })?;
+    let unpacked = staging.join(name);
+    if !valid_model_dir(&unpacked) {
+        let _ = std::fs::remove_dir_all(&staging);
+        return Err("model-incomplete".to_string());
+    }
+
     let final_dir = dir.join(name);
-    let _ = std::fs::remove_dir_all(&final_dir);
-    std::fs::rename(staging.join(name), &final_dir).map_err(|e| e.to_string())?;
+    if final_dir.exists() {
+        let _ = std::fs::remove_dir_all(&final_dir);
+    }
+    std::fs::rename(&unpacked, &final_dir).map_err(|e| format!("model-folder: {e}"))?;
     let _ = std::fs::remove_dir_all(&staging);
     Ok(())
 }
