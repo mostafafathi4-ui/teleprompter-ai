@@ -71,7 +71,9 @@ pub fn watch(app: AppHandle) {
 /// them: no permission needed, nothing about what was typed
 #[cfg(any(target_os = "macos", test))]
 mod mac {
-    // CGEventType: mouse buttons down and up, keys down, the wheel
+    // CGEventType: mouse buttons down and up, keys down, the wheel.
+    // Only the macOS reading uses it, so a Linux test build has it unused.
+    #[allow(dead_code)]
     pub const KINDS: [u32; 8] = [1, 2, 3, 4, 25, 26, 10, 22];
 
     #[cfg(target_os = "macos")]

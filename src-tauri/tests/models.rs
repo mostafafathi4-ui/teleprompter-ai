@@ -4,14 +4,17 @@
 //! has been checked.
 
 use std::path::PathBuf;
-use vocal_teleprompter_lib::speech::models::{installed_model, model_name, plain_path, valid_model_dir};
+use vocal_teleprompter_lib::speech::models::{
+    installed_model, model_name, plain_path, valid_model_dir,
+};
 
 /// A folder of its own for each test, removed when the test ends
 struct TempDir(PathBuf);
 
 impl TempDir {
     fn new(name: &str) -> Self {
-        let path = std::env::temp_dir().join(format!("vocal-models-test-{name}-{}", std::process::id()));
+        let path =
+            std::env::temp_dir().join(format!("vocal-models-test-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&path);
         std::fs::create_dir_all(&path).unwrap();
         Self(path)

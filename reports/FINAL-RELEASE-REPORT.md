@@ -23,6 +23,9 @@ measured, and what is not.
 | Cue text shown but never matched | `src/lib/cards.ts`, `src/lib/cue.test.ts` |
 | Persian normalization extended | `src/lib/matcher.ts`, `src/lib/persian.test.ts` |
 | No new runtime dependency | `reports/THIRD-PARTY-NOTICES.md` |
+| Rust tests, 31 of them, none failing | `reports/TEST-RESULTS/cargo-test.md` |
+| Model download: retry, truncated zip, incomplete model, no overwrite of a good model | `src-tauri/src/speech/models.rs`, `src-tauri/tests/models.rs` |
+| Corrupt or old stored settings cannot break the UI, and the bad value is kept | `src/lib/settingsGuard.ts`, `src/hooks/usePersistentState.ts` |
 
 Measured in this branch: script-vocabulary WER — English 13.8 %, Spanish
 20.0 %, Persian 20.7 % — on **synthetic** speech of the fixture scripts. The
@@ -35,12 +38,12 @@ early because the recognizer misheard the last word). The matcher costs
 
 | Missing | Blocks | Why |
 |---|---|---|
-| `cargo test`, `src-tauri/tests` | Rust path verification | needs `libglib-2.0`, `libgtk-3`, `libwebkit2gtk-4.1`; the sandbox blocks `apt-get`. Log: `TEST-RESULTS/cargo-test.md` |
 | Installer (MSI/NSIS), install test | release | no Windows, no WebView2, no bundler target |
 | Window, capture-exclusion, microphone permission tests | release | no Windows display, no microphone |
 | Human speech, human WER | honest accuracy claim | all recordings are synthetic |
 | 30–60 minute soak | stability claim | only a 3-minute soak was run here |
-| Phase 9 error recovery (Rust paths, settings migration) | robustness | code cannot be compiled or run here, so no change was made blind |
+| Phase 9: locked file, full disk, real crash, log rotation | robustness | these need a real disk and a real process kill; the code paths are there but not tried |
+| Official model checksum | integrity | Vosk publishes no checksum, so only the model's structure is checked |
 | Interface layout mirrored for RTL | polish | flipping an unviewed layout is riskier than leaving it |
 
 ## How to check this work yourself

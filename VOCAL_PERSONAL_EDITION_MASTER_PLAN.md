@@ -999,7 +999,7 @@ https://github.com/Emad211/hamgam
 **هدف:** برنامه پس از قطع، خرابی ورودی، دانلود ناقص یا restart به وضعیت سالم برگردد.
 
 - [!] `P9-T01` مدیریت خطاهای ASR.
-  - [ ] مدل ناقص یا ناسازگار.
+  - [x] مدل ناقص یا ناسازگار. (`models::find_model` فقط مدل کامل را برمی‌گرداند؛ وگرنه `model-missing`؛ تست `tests/models.rs`)
   - [ ] failure در initialize.
   - [ ] stream قطع‌شده.
   - [ ] partial/final نامعتبر.
@@ -1182,6 +1182,7 @@ https://github.com/Emad211/hamgam
 | D-013 | 2026-12-23 | محیط کامپایل Rust | نصب apt مسدود بود؛ کتابخانه‌ها در مخزن Ubuntu به‌صورت `.deb` موجودند | بسته‌ها از مخزن اوبونتو (noble) دانلود، وابستگی‌ها بازگشتی حل و در `/tmp/uidx/sysroot` باز شدند؛ `PKG_CONFIG_PATH` و مسیر include/lib به همان ریشه اشاره می‌کند | ریشه در `/tmp` است و با ریست از دست می‌رود؛ روش بازتولید در `reports/WINDOWS-HANDOFF.md` آمده است |
 | D-014 | 2026-12-23 | پایداری تنظیمات | مقدار خراب در `localStorage` می‌توانست UI را با نوع اشتباه بشکند | نگهبان رشته‌ای `src/lib/settingsGuard.ts` قبل از استفاده اعتبارسنجی می‌کند؛ مقدار ردشده دور ریخته نمی‌شود و زیر `vocal-teleprompter:broken:<key>` ذخیره می‌شود | هر کلید جدید نیاز به نگهبان دارد؛ کلیدهای broken در پاکسازی عمومی می‌مانند |
 | D-015 | 2026-12-23 | اعتبارسنجی مدل ASR | checksum رسمی مدل‌های Vosk منتشر نمی‌شود | مدل فقط وقتی «نصب‌شده» است که پوشه‌های `am/` و `conf/` موجود باشند؛ zip ناقص `download-incomplete` و مدل ناقص `model-incomplete` برمی‌گرداند؛ مدل قبلی فقط بعد از اعتبارسنجی مدل جدید جایگزین می‌شود | المنبع checksum در آینده قابل افزودن است؛ تا آن زمان این بررسی فقط ساختار را می‌سنجد |
+| D-016 | 2026-12-24 | کف دقت تست گفتار | تست Rust روی WAV مصنوعی: فارسی بدون واژگان ۷۶٪، با واژگان اسکریپت ۹۰٪؛ اپ همیشه با واژگان اسکریپت گوش می‌دهد (`useSpeech.ts` → `vocabulary`) | کف ۸۰٪ روی مسیر واقعی (با واژگان) اعمال می‌شود و کف ۷۰٪ روی decode آزاد به‌عنوان بررسی سلامت | عدد decode آزاد ضعیف می‌ماند؛ ضبط صداي انسان باید دوباره سنجیده شود |
 
 
 برای تصمیم‌های بعدی ردیف اضافه کن؛ ردیف‌های قبلی را حذف نکن.
@@ -1248,12 +1249,12 @@ https://github.com/Emad211/hamgam
 | فاز 6 – پشتیبانی فارسی | [x] | 2026-12-23 | `reports/PERSIAN-SUPPORT-REPORT.md`، `reports/SPEECH-TESTS.md` | ASR فارسی روی WAV مصنوعی: WER با واژگان ۲۰٫۷٪؛ آینه‌کردن چیدمان انجام نشد |
 | فاز 7 – Windows و UI | [!] | — | — | Windows در محیط نیست |
 | فاز 8 – عملکرد و پایداری | [-] | 2026-12-23 | `reports/TEST-RESULTS/bench-report.json`، `reports/TEST-RESULTS/soak-report.json` | latency ۵۰۰ تا ۱۰k توکن اندازه‌گیری شد؛ soak ۳ دقیقه، نه ۳۰ دقیقه |
-| فاز 9 – بازیابی و خطاپذیری | [-] | 2026-12-23 | `reports/TEST-RESULTS/cargo-test.md`، `reports/WINDOWS-HANDOFF.md` | Rust اکنون با sysroot کامپایل می‌شود؛ نگهبان تنظیمات و اعتبارسنجی مدل تست دارند؛ crash واقعی و فایل قفل‌شده قابل شبیه‌سازی نبود |
+| فاز 9 – بازیابی و خطاپذیری | [-] | 2026-12-24 | `reports/TEST-RESULTS/cargo-test.md`، `reports/WINDOWS-HANDOFF.md` | ۳۱ تست Rust پاس؛ نگهبان تنظیمات و اعتبارسنجی مدل تست دارند؛ crash واقعی، فایل قفل‌شده و دیسک پر قابل شبیه‌سازی نبود |
 | فاز 10 – نسخه نهایی | [!] | 2026-12-23 | `reports/FINAL-RELEASE-REPORT.md` | build وب سبز است؛ installer، tag و تست نصب نیاز به Windows دارند |
 
 **آخرین تسک فعال:** فاز ۷ و ۱۰ — هر دو به Windows نیاز دارند. فهرست کارهای ویندوز در `reports/WINDOWS-HANDOFF.md` است.
 
-**آخرین نقطه پایدار تأییدشده:** `pnpm test` (۲۵۷ تست / ۳۴ فایل)، `pnpm test:align` (۴۰ تست / ۵ فایل)، `tsc`، `eslint`، `prettier` و `pnpm build` بدون خطا؛ `cargo check --tests` و `cargo test` (تست‌های `models` و `speech`) با sysroot اوبونتو اجرا شدند.
+**آخرین نقطه پایدار تأییدشده:** `pnpm test` (۲۵۷ تست / ۳۴ فایل)، `pnpm test:align` (۴۰ تست / ۵ فایل)، `tsc`، `eslint`، `prettier` و `pnpm build` بدون خطا؛ `cargo test` با sysroot اوبونتو: ۳۱ تست Rust پاس (۲۰ unit، ۷ `models`، ۴ `speech`)، هیچ شکستی نبود (`reports/TEST-RESULTS/cargo-test.md`).
 
 **محدودیت‌های باز:**
 

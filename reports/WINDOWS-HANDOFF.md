@@ -9,7 +9,10 @@
 می‌خورد. در این نشست کتابخانه‌های لازم بدون دسترسی root و بدون `apt-get
 install` فراهم شدند: فایل‌های `.deb` از آرشیو اوبونتو دانلود و با `dpkg-deb
 -x` در یک ریشه جدا باز شدند و `pkg-config` به آنجا اشاره کرد. نتیجه:
-`cargo check --tests` و `cargo test` در همین سندباکس اجرا می‌شوند.
+`cargo check --tests` و `cargo test` در همین سندباکس اجرا می‌شوند. نتیجه فعلی:
+۳۱ تست Rust پاس (۲۰ unit، ۷ تست مدل، ۴ تست گفتار) — `reports/TEST-RESULTS/cargo-test.md`.
+برای پیوند (link) در رم ۴ گیگابایتی باید `CARGO_PROFILE_TEST_DEBUG=0` بدهی؛ وگرنه
+linker با signal 9 کشته می‌شود.
 
 بازتولید:
 
