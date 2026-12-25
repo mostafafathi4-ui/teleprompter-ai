@@ -581,12 +581,12 @@ https://github.com/Emad211/hamgam
   - [x] license پروژه Vocal و dependencyهای اصلی را ثبت کن.
   - [x] دستورهای install/build را قبل از اجرا مرور کن.
   - [x] هیچ secret یا داده شخصی را وارد مخزن نکن.
-- [!] `P0-T06` Build و تست اولیه بدون تغییر قابلیت.
-  - [ ] نصب وابستگی‌های پروژه با lockfile موجود.
-  - [ ] اجرای formatter/linter/typecheckهای موجود.
-  - [ ] اجرای تست‌های موجود TypeScript/React و Rust.
-  - [ ] اجرای Build ویندوزی در صورت فراهم‌بودن toolchain.
-  - [ ] هر failure اولیه را با log کامل ثبت کن؛ آن را به‌اشتباه به توسعه جدید نسبت نده.
+- [-] `P0-T06` Build و تست اولیه بدون تغییر قابلیت.
+  - [x] نصب وابستگی‌های پروژه با lockfile موجود. (`corepack pnpm install --frozen-lockfile` بدون خطا در ۱۳ ثانیه)
+  - [x] اجرای formatter/linter/typecheckهای موجود. (`prettier --check src scripts`، `eslint src`، `tsc --noEmit` و `cargo fmt --check` بدون خطا)
+  - [x] اجرای تست‌های موجود TypeScript/React و Rust. (Vitest: ۲۷۲ پاس و ۱ اسکیپ؛ Rust با sysroot اوبونتو: ۴۱ پاس و ۰ شکست)
+  - [ ] اجرای Build ویندوزی در صورت فراهم‌بودن toolchain. (نیاز به ویندوز و WebView2)
+  - [x] هر failure اولیه را با log کامل ثبت کن؛ آن را به‌اشتباه به توسعه جدید نسبت نده. (هیچ failure اولیه‌ای نبود؛ تنها مانع محیطی، نبود ویندوز است)
 - [x] `P0-T07` ایجاد گزارش baseline اولیه.
   - [x] ثبت قابلیت‌های واقعی نسخه پایه بر اساس کد، نه README تنها.
   - [x] ثبت محدودیت‌ها و تست‌های موجود.
