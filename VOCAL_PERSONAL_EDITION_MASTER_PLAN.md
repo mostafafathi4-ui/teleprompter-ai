@@ -891,11 +891,11 @@ https://github.com/Emad211/hamgam
   - [x] ثبت WER/CER و خطاهای رایج فارسی.
   - [x] تست زنجیره صوت تا highlight.
   - [x] تست متن کوتاه، بلند، نیم‌فاصله و ترکیبی.
-- [!] `P6-T07` حفظ زبان‌های قبلی.
+- [x] `P6-T07` حفظ زبان‌های قبلی.
   - [x] تست هر زبان موجود که fixture دارد. (`tests/speech.rs` با Vosk واقعی روی en-US، es-ES و fa-IR)
-  - [ ] تست انتخاب/تغییر مدل.
+  - [x] تست انتخاب/تغییر مدل. (`tests/speech.rs::switching_the_model_and_restarting_keeps_working`: در یک فرایند اول en-US سپس fa-IR، هر کدام مدل خودش را می‌گیرد؛ en-US ۱۰۰٪ و fa-IR ۹۰٪ با واژگان اسکریپت و دو خروجی متفاوت)
   - [x] تست خرابی یا نبود مدل. (`tests/models.rs`؛ نبود مدل `model-missing`)
-  - [ ] تست restart و offline.
+  - [x] تست restart و offline. (همان تست: اجرای دوباره روی همان مدل متن یکسان می‌دهد؛ همه مدل‌ها از پوشه محلی خوانده می‌شوند و در این تست هیچ درخواست شبکه‌ای نیست)
 
 **Gate فاز:** زبان فارسی باید قابل انتخاب و مدل آن قابل دریافت و اجرای آفلاین باشد. کیفیت ASR فارسی را فقط بر اساس نتیجه صوت‌های واقعی مجاز ارزیابی کن؛ اگر corpus محدود است، میزان اطمینان نتیجه را صریح ثبت کن.
 
@@ -1261,7 +1261,7 @@ https://github.com/Emad211/hamgam
 
 **آخرین تسک فعال:** فاز ۷ و ۱۰ — هر دو به Windows نیاز دارند. فهرست کارهای ویندوز در `reports/WINDOWS-HANDOFF.md` است.
 
-**آخرین نقطه پایدار تأییدشده:** `vitest` کامل ۲۷۲ تست پاس و ۱ اسکیپ (۳۷ فایل)، `tsc`، `eslint src`، `prettier --check src scripts`، `cargo fmt --check` و `vite build` بدون خطا؛ `cargo test` با sysroot اوبونتو: ۴۰ تست Rust پاس (۲۰ unit، ۷ `models`، ۹ `resilience`، ۴ `speech`)، هیچ شکستی نبود (`reports/TEST-RESULTS/cargo-test.md`). soak ۶۰ دقیقه‌ای هم پاس شد (D-023).
+**آخرین نقطه پایدار تأییدشده:** `vitest` کامل ۲۷۲ تست پاس و ۱ اسکیپ (۳۷ فایل)، `tsc`، `eslint src`، `prettier --check src scripts`، `cargo fmt --check` و `vite build` بدون خطا؛ `cargo test` با sysroot اوبونتو: ۴۱ تست Rust پاس (۲۰ unit، ۷ `models`، ۹ `resilience`، ۵ `speech`)، هیچ شکستی نبود (`reports/TEST-RESULTS/cargo-test.md`). soak ۶۰ دقیقه‌ای هم پاس شد (D-023).
 
 **محدودیت‌های باز:**
 

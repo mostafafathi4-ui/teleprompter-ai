@@ -129,6 +129,59 @@ fn recognizes_the_recorded_scripts() {
 
 /// The live path: a 48 kHz microphone delivering 10 ms float chunks, resampled
 /// to 16 kHz on the fly, must recognize the script as well as the file does
+/// Changing the language in one session picks another model, and a restart on
+/// the same model gives the same words again. Everything is read from the
+/// local folder: nothing here reaches the network, so this is the offline path.
+#[test]
+fn switching_the_model_and_restarting_keeps_working() {
+    let Ok(models) = std::env::var("VOSK_MODELS_DIR") else {
+        eprintln!("VOSK_MODELS_DIR not set, skipping model switch test");
+        return;
+    };
+    let mut heard = Vec::new();
+    // en-US first, then fa-IR, as a speaker switches the language
+    for language in ["en-US", "fa-IR"] {
+        let wav = fixtures().join(format!("{language}.wav"));
+        if !wav.exists() {
+            eprintln!("no {language} fixture, skipping it");
+            continue;
+        }
+        let model = Path::new(&models).join(model_name(language).expect("known language"));
+        assert!(
+            model.exists(),
+            "model for {language} missing at {}",
+            model.display()
+        );
+        let script = std::fs::read_to_string(wav.with_extension("txt")).unwrap();
+        let samples = read_wav(&wav);
+        let vocabulary: Vec<String> = script.split_whitespace().map(String::from).collect();
+
+        let text = transcribe(&model, &samples, Some(&vocabulary)).unwrap();
+        let score = accuracy(&words(&script), &words(&text));
+        println!(
+            "{language} after the switch: {:.0}% — {text}",
+            score * 100.0
+        );
+        assert!(
+            score >= MIN_ACCURACY,
+            "{language} after switching the model heard only {:.0}%: {text}",
+            score * 100.0
+        );
+
+        // A restart on the same model: the new engine hears the same words
+        let again = transcribe(&model, &samples, Some(&vocabulary)).unwrap();
+        assert_eq!(text, again, "{language} changed after a restart");
+        heard.push((language, text));
+    }
+    assert_eq!(heard.len(), 2, "both models must be checked");
+    assert_ne!(
+        model_name("en-US"),
+        model_name("fa-IR"),
+        "a language change must pick a different model"
+    );
+    assert_ne!(heard[0].1, heard[1].1, "the two models gave the same words");
+}
+
 #[test]
 fn recognizes_a_live_48khz_stream() {
     let Ok(models) = std::env::var("VOSK_MODELS_DIR") else {

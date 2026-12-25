@@ -27,10 +27,10 @@ Running unittests src/lib.rs    20 passed; 0 failed
 Running unittests src/main.rs    0 passed; 0 failed
 Running tests/models.rs          7 passed; 0 failed
 Running tests/resilience.rs      9 passed; 0 failed
-Running tests/speech.rs          4 passed; 0 failed
+Running tests/speech.rs          5 passed; 0 failed
 ```
 
-So 40 Rust tests pass, none fail, none are ignored.
+So 41 Rust tests pass, none fail, none are ignored.
 
 `tests/models.rs` is new: `valid_model_dir` accepts only a folder with `am/`
 and `conf/`, an empty folder or a file in the model's place is not a model, a
@@ -38,8 +38,11 @@ staging folder beside the model is never picked up, every speech language has
 a model name, and Windows extended-length paths are shortened.
 
 `tests/speech.rs` runs the real Vosk models on the fixture WAVs, all three
-languages, plus the live 48 kHz path, extended-length paths and the quiet-voice
-path with automatic gain. Free decoding of the synthetic Persian fixture
+languages, plus the live 48 kHz path, extended-length paths, the quiet-voice
+path with automatic gain, and a language switch inside one process
+(`switching_the_model_and_restarting_keeps_working`: en-US 100 % and fa-IR 90 %
+with the script's vocabulary, a restart on the same model gives the same text,
+and every model is read from the local folder). Free decoding of the synthetic Persian fixture
 reaches 76 % of the script's words in order; with the script's own vocabulary,
 which is how the app listens, it reaches 90 %. The floor is 80 % for the
 vocabulary-guided run and 70 % for free decoding (decision D-016).
