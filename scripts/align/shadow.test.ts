@@ -9,6 +9,27 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { runScenario } from './harness'
 import { SCENARIOS } from './scenarios'
 
+const engines = ['align', 'classic'] as const
+
+// One run of every scenario, with the numbers the comparison needs
+function runAll(engine: (typeof engines)[number]) {
+    const started = performance.now()
+    const rows = SCENARIOS.map((scenario) => runScenario(scenario, engine))
+    const ms = Number((performance.now() - started).toFixed(2))
+    return {
+        ms,
+        passed: rows.filter((row) => row.pass).length,
+        backwards: rows.reduce((sum, row) => sum + row.backwards, 0),
+        maxJump: Math.max(...rows.map((row) => row.jump)),
+        worst: rows
+            .filter((row) => !row.pass)
+            .map((row) => ({ name: row.name, expected: row.expected, position: row.position })),
+    }
+}
+
+const detailed = runAll('align')
+const classic = runAll('classic')
+
 const rows = SCENARIOS.map((scenario) => ({
     name: scenario.name,
     kind: scenario.kind,
@@ -38,6 +59,20 @@ describe('shadow comparison of the two engines', () => {
         // cannot show anything
         expect(typeof same).toBe('boolean')
     })
+
+    it('is at least as accurate as the fallback on the same scenarios', () => {
+        expect(detailed.passed).toBeGreaterThanOrEqual(classic.passed)
+        expect(detailed.passed).toBe(SCENARIOS.length)
+    })
+
+    it('keeps every move bounded, on both engines', () => {
+        // Measured, not assumed: on the repeated-phrase scenario the detailed
+        // engine moves further than the fallback (32 words against 20), and both
+        // still end on the right word. Neither may leap across a paragraph.
+        expect(detailed.maxJump).toBeLessThan(40)
+        expect(classic.maxJump).toBeLessThan(40)
+        expect(detailed.backwards).toBeLessThanOrEqual(rows.length)
+    })
 })
 
 afterAll(() => {
@@ -45,13 +80,55 @@ afterAll(() => {
     const data = {
         generatedAt: new Date().toISOString(),
         engines: ['align (used by the app)', 'matcher.nextPosition (fallback)'],
+        unit: 'one run of all scenarios on this machine',
+        summary: {
+            scenarios: SCENARIOS.length,
+            align: detailed,
+            classic,
+            // Where the two engines end on different words: the cases worth a
+            // look when one of them is right and the other is not
+            disagreements: rows
+                .filter(
+                    (row) =>
+                        row.detailed.position !== row.classic.position ||
+                        row.detailed.backwards !== row.classic.backwards,
+                )
+                .map((row) => ({
+                    name: row.name,
+                    kind: row.kind,
+                    language: row.language,
+                    expected: row.expected,
+                    align: {
+                        pass: row.detailed.pass,
+                        position: row.detailed.position,
+                        backwards: row.detailed.backwards,
+                        maxJump: row.detailed.jump,
+                    },
+                    classic: {
+                        pass: row.classic.pass,
+                        position: row.classic.position,
+                        backwards: row.classic.backwards,
+                        maxJump: row.classic.jump,
+                    },
+                })),
+        },
         results: rows.map((row) => ({
             name: row.name,
             kind: row.kind,
             language: row.language,
             expected: row.expected,
-            detailed: { pass: row.detailed.pass, position: row.detailed.position },
-            classic: { pass: row.classic.pass, position: row.classic.position },
+            detailed: {
+                pass: row.detailed.pass,
+                position: row.detailed.position,
+                backwards: row.detailed.backwards,
+                maxJump: row.detailed.jump,
+            },
+            classic: {
+                pass: row.classic.pass,
+                position: row.classic.position,
+                backwards: row.classic.backwards,
+                maxJump: row.classic.jump,
+            },
             agree: row.detailed.position === row.classic.position,
         })),
     }

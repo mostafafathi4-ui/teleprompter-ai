@@ -94,3 +94,5 @@ futures-util = "0.3"
 
 [dev-dependencies]
 vosk = "0.3"
+# The fault tests build a zip to hand the installer
+zip = { version = "4", default-features = false, features = ["deflate"] }

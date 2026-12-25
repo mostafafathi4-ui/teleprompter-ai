@@ -16,14 +16,18 @@ measured, and what is not.
 | Shadow comparison, new engine vs old | `scripts/align/shadow.test.ts`, `reports/TEST-RESULTS/shadow-report.json` |
 | Transcript stream: pause, repeated final, late partial | `src/lib/utterance.ts`, `scripts/align/stream.test.ts` |
 | Matcher latency at 500–10 000 tokens | `reports/TEST-RESULTS/bench-report.json` |
-| 30-minute soak, 120 million updates, no unbounded memory | `reports/TEST-RESULTS/soak-report.json` |
+| 30-minute soak, 120 million updates, retained memory inside the budget | `reports/TEST-RESULTS/soak-report-30min.json` |
+| 60-minute soak: 221 million updates, stayed on the last sentence | `reports/TEST-RESULTS/soak-report-60min.json` |
+| Script and language change, input lost and restored, engine restart, at the engine level | `scripts/align/resilience.test.ts` (9 tests) |
+| Damaged download, read-only model folder, missing model, silence, cut stream, recognizer restart | `src-tauri/tests/resilience.rs` (9 tests) |
+| Competitive benchmark of the two engines on the same 14 scenarios | `reports/TEST-RESULTS/shadow-report.json` |
 | Real Vosk on real WAV, three languages | `scripts/asr/`, `reports/SPEECH-TESTS.md`, `reports/TEST-RESULTS/speech-chain-report.md` |
 | Persian interface | `src/i18n/fa.ts`, selectable in settings |
 | Right-to-left script text | `src/lib/direction.ts`, applied in `src/App.tsx` |
 | Cue text shown but never matched | `src/lib/cards.ts`, `src/lib/cue.test.ts` |
 | Persian normalization extended | `src/lib/matcher.ts`, `src/lib/persian.test.ts` |
 | No new runtime dependency | `reports/THIRD-PARTY-NOTICES.md` |
-| Rust tests, 31 of them, none failing | `reports/TEST-RESULTS/cargo-test.md` |
+| Rust tests, 40 of them, none failing | `reports/TEST-RESULTS/cargo-test.md` |
 | Model download: retry, truncated zip, incomplete model, no overwrite of a good model | `src-tauri/src/speech/models.rs`, `src-tauri/tests/models.rs` |
 | Corrupt or old stored settings cannot break the UI, and the bad value is kept | `src/lib/settingsGuard.ts`, `src/hooks/usePersistentState.ts` |
 
@@ -41,9 +45,9 @@ early because the recognizer misheard the last word). The matcher costs
 | Installer (MSI/NSIS), install test | release | no Windows, no WebView2, no bundler target |
 | Window, capture-exclusion, microphone permission tests | release | no Windows display, no microphone |
 | Human speech, human WER | honest accuracy claim | all recordings are synthetic |
-| 60-minute soak | stronger stability claim | the 30-minute soak passed; an hour was not run |
-| Script and language change during a soak, input cut and restored, crash and restart | full stability claim | the soak covers one script and no input loss |
-| Phase 9: locked file, full disk, real crash, log rotation | robustness | these need a real disk and a real process kill; the code paths are there but not tried |
+| Memory over an hour | stability claim | the 60-minute soak was run and did **not** pass: retained heap grew 19.44 MB against a 10 MB budget (2.37 MB in 8 minutes, 7.99 MB in 30). The growth is linear, about 0.3 MB per minute; a probe of `align`, `normalize` and `UtteranceBuffer` alone showed none, so the cause is not found yet — decision D-021 |
+| Real full disk, a file locked by another program, a process kill | robustness | the branches they reach are tested with a damaged zip, an incomplete zip and a read-only folder; the operating-system condition itself needs Windows — decision D-020 |
+| Script and settings kept across an update | install test | needs an installer and a previous version installed |
 | Official model checksum | integrity | Vosk publishes no checksum, so only the model's structure is checked |
 | Interface layout mirrored for RTL | polish | flipping an unviewed layout is riskier than leaving it |
 
@@ -51,9 +55,15 @@ early because the recognizer misheard the last word). The matcher costs
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm test              # all unit and harness tests
+pnpm test              # all unit and harness tests (268 passed, 1 skipped)
 pnpm test:align        # scenario harness, writes reports/TEST-RESULTS/align-report.md
 pnpm build             # frontend build
+
+# Rust tests, in a container without root: fetch the Ubuntu development
+# packages into /tmp/uidx first, then source the environment it prints
+python3 scripts/rust-sysroot.py
+. /tmp/uidx/env.sh
+cd src-tauri && CARGO_PROFILE_TEST_DEBUG=0 VOSK_MODELS_DIR=/tmp/models cargo test --offline
 
 # the speech chain, with the official small models unpacked in /tmp/models
 python3 scripts/asr/run_asr.py --models /tmp/models

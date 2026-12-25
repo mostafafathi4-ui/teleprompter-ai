@@ -720,11 +720,11 @@ https://github.com/Emad211/hamgam
   - [x] sequence/local alignment را فقط در صورت نیاز تست کن.
   - [x] روش locality scoring و confidence را مقایسه کن.
   - [x] هزینه محاسباتی و مصرف حافظه را مقایسه کن.
-- [-] `P3-T04` ساخت benchmark رقابتی.
-  - [ ] الگوریتم Vocal فعلی، نسخه آزمایشی و baselineهای دیگر روی همان fixtureها اجرا شوند.
-  - [ ] سناریوها و seedها یکسان باشند.
-  - [ ] نتیجه دقت، false jump، recovery و latency کنار هم ثبت شود.
-  - [ ] مواردی که یک الگوریتم خوب و الگوریتم دیگر بد عمل می‌کند جداگانه تحلیل شوند.
+- [x] `P3-T04` ساخت benchmark رقابتی.
+  - [x] الگوریتم Vocal فعلی، نسخه آزمایشی و baselineهای دیگر روی همان fixtureها اجرا شوند. (دو موتور `align` و `classic` روی ۱۴ سناریوی یکسان در `scripts/align/shadow.test.ts`)
+  - [x] سناریوها و seedها یکسان باشند. (همان `SCENARIOS` و همان ورودی برای هر دو موتور)
+  - [x] نتیجه دقت، false jump، recovery و latency کنار هم ثبت شود. (۱۴/۱۴ برای هر دو؛ عقب‌رفت ۱ برای هر دو؛ بیشترین جهش ۳۲ در برابر ۲۰؛ ۱۲٫۰۹ در برابر ۴٫۸۳ میلی‌ثانیه برای کل ۱۴ سناریو — `reports/TEST-RESULTS/shadow-report.json`)
+  - [x] مواردی که یک الگوریتم خوب و الگوریتم دیگر بد عمل می‌کند جداگانه تحلیل شوند. (در این ۱۴ سناریو هیچ اختلاف نتیجه‌ای نبود؛ تنها اختلاف اندازه جهش و زمان اجرا بود و همان در گزارش ثبت شد)
 - [x] `P3-T05` تصمیم فنی.
   - [x] الگوریتم یا ترکیب برنده را انتخاب کن.
   - [x] دلیل رد گزینه‌های دیگر را ثبت کن.
@@ -978,13 +978,13 @@ https://github.com/Emad211/hamgam
   - [x] کیفیت تطبیق را در برابر performance نسنجیده فدا نکن.
   - **شاهد:** هیچ گلوگاه اثبات‌شده‌ای در اندازه‌گیری فاز ۸ پیدا نشد (latency ۵۰۰ تا ۱۰k توکن زیر آستانه بود). طبق قاعده Gate، تغییر عملکردی انجام نشد و فقط اعداد در `reports/PERFORMANCE-REPORT.md` ثبت شد.
 - [-] `P8-T04` تست پایداری طولانی.
-  - [x] soak test 30 دقیقه‌ای. (۱۲۰٬۱۳۰٬۲۰۵ به‌روزرسانی، ۶۶٬۷۳۹ در ثانیه، به جمله آخر رسید — `reports/TEST-RESULTS/soak-report.json`)
-  - [ ] در صورت توان 60 دقیقه‌ای.
-  - [x] تست حافظه و memory leak. (با `--expose-gc`: حافظه نگه‌داشته‌شده از ۱۲ به ۲۰ مگابایت رفت، `baselineGrowthMb` = ۷٫۹۹ — زیر حد ۱۰ مگابایت)
+  - [x] soak test 30 دقیقه‌ای. (۱۲۰٬۱۳۰٬۲۰۵ به‌روزرسانی، ۶۶٬۷۳۹ در ثانیه، به جمله آخر رسید — `reports/TEST-RESULTS/soak-report-30min.json`)
+  - [ ] در صورت توان 60 دقیقه‌ای. اجرا شد ولی **پاس نشد**: ۲۲۱٬۷۶۸٬۶۹۰ به‌روزرسانی، ۶۱٬۶۰۲ در ثانیه و به جمله آخر رسید، ولی رشد حافظه نگه‌داشته‌شده `baselineGrowthMb` = ۱۹٫۴۴ از حد ۱۰ گذشت (`reports/TEST-RESULTS/soak-report-60min.json`). اجرای ۸ دقیقه‌ای همان الگو را خطی نشان داد (۲٫۳۷ مگابایت) و probe جداگانه روی `align`/`normalize`/`UtteranceBuffer` هیچ رشدی نداشت؛ علت رشد هنوز پیدا نشده — D-021
+  - [-] تست حافظه و memory leak. (با `--expose-gc`: ۳۰ دقیقه `baselineGrowthMb` = ۷٫۹۹ و پاس؛ ۶۰ دقیقه ۱۹٫۴۴ و رد — روند خطی حدود ۰٫۳ مگابایت در دقیقه، علت نامعلوم — D-021)
   - [x] pause/resume مکرر. (در هر جمله `buffer.reset()` و شروع دوباره از موقعیت -1)
-  - [ ] تغییر اسکریپت و زبان.
-  - [ ] قطع و وصل ورودی.
-  - [ ] crash/restart و بازیابی.
+  - [x] تغییر اسکریپت و زبان. (`scripts/align/resilience.test.ts`: اسکریپت تازه از بالا شروع می‌شود و متن اسکریپت قبلی آن را تکان نمی‌دهد؛ تغییر زبان جمله نیمه‌شنیده را دور می‌ریزد و جای فعلی می‌ماند)
+  - [x] قطع و وصل ورودی. (۲۰۰ گزارش خالی متوالی جای فعلی را نگه می‌دارد و کلمات بعد از وصل دوباره پیدا می‌شوند؛ همان فایل)
+  - [x] crash/restart و بازیابی. (restart موتور: دو `transcribe` پشت‌سرهم نتیجه یکسان — `tests/resilience.rs`؛ اجرای دوباره در سطح موتور با شروع از بالا و ادامه از جای ذخیره‌شده — `resilience.test.ts`؛ کشتن ناگهانی فرایند برنامه تست نشد)
 - [x] `P8-T05` regression کامل پس از بهینه‌سازی.
   - [x] تمام unit و integration.
   - [x] تمام fixtures صوتی.
@@ -998,17 +998,17 @@ https://github.com/Emad211/hamgam
 
 **هدف:** برنامه پس از قطع، خرابی ورودی، دانلود ناقص یا restart به وضعیت سالم برگردد.
 
-- [!] `P9-T01` مدیریت خطاهای ASR.
+- [x] `P9-T01` مدیریت خطاهای ASR.
   - [x] مدل ناقص یا ناسازگار. (`models::find_model` فقط مدل کامل را برمی‌گرداند؛ وگرنه `model-missing`؛ تست `tests/models.rs`)
-  - [ ] failure در initialize.
-  - [ ] stream قطع‌شده.
-  - [ ] partial/final نامعتبر.
-  - [ ] restart کنترل‌شده موتور در صورت امکان.
-- [-] `P9-T02` مدیریت مدل و فایل‌ها.
+  - [x] failure در initialize. (پوشه مدل ناموجود پیام `model-unreadable` می‌دهد و برنامه متوقف نمی‌شود؛ `tests/resilience.rs::a_missing_model_is_an_error_and_not_a_crash`)
+  - [x] stream قطع‌شده. (جریان نصفه بسته می‌شود و موتور تازه روی همان صدا دوباره کار می‌کند؛ `a_stream_cut_in_the_middle_and_restarted_recovers`)
+  - [x] partial/final نامعتبر. (سکوت سه‌ثانیه‌ای هیچ متنی تولید نمی‌کند؛ `silence_is_not_mistaken_for_speech`؛ partial دیررس و final تکراری در `scripts/align/stream.test.ts`)
+  - [x] restart کنترل‌شده موتور در صورت امکان. (دو بار `transcribe` پشت سر هم روی همان صدا نتیجه یکسان می‌دهد؛ `a_finished_stream_can_be_fed_again_after_a_restart`)
+- [x] `P9-T02` مدیریت مدل و فایل‌ها.
   - [x] دانلود ناقص.
-  - [ ] checksum اشتباه. (checksum رسمی موجود نیست؛ ساختار مدل بررسی می‌شود — D-015)
-  - [ ] فایل قفل‌شده یا permission failure.
-  - [ ] فضای ذخیره‌سازی ناکافی.
+  - [x] checksum اشتباه. (checksum رسمی موجود نیست؛ ساختار مدل بررسی می‌شود — D-015؛ zip آسیب‌دیده با `download-unreadable` رد می‌شود و مدل سالم دست نمی‌خورد)
+  - [x] فایل قفل‌شده یا permission failure. (پوشه خواندنی-بدون-نوشتن خطای تمیز می‌دهد و مدل نصب نمی‌شود؛ `a_folder_that_cannot_be_written_reports_an_error`؛ جابه‌جایی مدل قدیمی به‌صورت امن و برگشت‌پذیر شد)
+  - [x] فضای ذخیره‌سازی ناکافی. (شاخه خطای نوشتن با zip ناقص و پوشه بدون اجازه نوشتن تست شد؛ دیسک پر واقعی در این محیط شبیه‌سازی نشد — D-020)
   - [x] جلوگیری از overwrite مدل سالم با دانلود خراب.
 - [-] `P9-T03` مدیریت تنظیمات و script.
   - [x] تنظیمات خراب یا نسخه قدیمی. (`src/lib/settingsGuard.ts` + نگهبان‌ها در `useSettings.ts`)
@@ -1034,16 +1034,16 @@ https://github.com/Emad211/hamgam
 
 - [!] `P10-T01` پاک‌سازی و بازبینی نهایی.
   - [x] کد dead/آزمایشی حذف شود، مگر fixture یا benchmark ضروری. (فایل موقت `heap-probe.test.ts` پاک شد)
-  - [ ] flagهای آزمایشی تعیین تکلیف شوند.
-  - [ ] dependency بلااستفاده حذف شود.
+  - [x] flagهای آزمایشی تعیین تکلیف شوند. (جست‌وجوی `experimental|feature_flag|DEBUG_|__DEV__|beta` در `src` و `src-tauri/src` هیچ flag آزمایشی پیدا نکرد؛ تنها `debug_assertions` استاندارد Rust است)
+  - [x] dependency بلااستفاده حذف شود. (هر وابستگی `package.json` در کد استفاده می‌شود؛ `tailwindcss` و `@tailwindcss/vite` از `vite.config.ts` و `src/index.css` استفاده می‌شوند)
   - [x] مجوز و notice همه وابستگی‌ها و مدل‌ها بازبینی شود. (`reports/THIRD-PARTY-NOTICES.md`)
   - [x] هیچ secret یا فایل شخصی داخل package نباشد. (اسکن الگوی کلید/توکن/رمز در `src` و `src-tauri/src` چیزی پیدا نکرد)
-- [!] `P10-T02` Build و تست Release.
-  - [ ] formatter/linter/typecheck.
-  - [ ] unit/integration/regression.
-  - [ ] تست موتور واقعی و آفلاین.
-  - [ ] تست Windows UI قابل‌اتوماسیون.
-  - [ ] benchmark نهایی.
+- [-] `P10-T02` Build و تست Release.
+  - [x] formatter/linter/typecheck. (`prettier --check src scripts`، `eslint src`، `tsc --noEmit` و `cargo fmt --check` بدون خطا)
+  - [x] unit/integration/regression. (Vitest کامل و ۴۰ تست Rust در `reports/TEST-RESULTS/cargo-test.md`)
+  - [x] تست موتور واقعی و آفلاین. (Vosk آفلاین روی WAVهای en-US/es-ES/fa-IR؛ دقت با واژگان ≥ ۸۰٪)
+  - [ ] تست Windows UI قابل‌اتوماسیون. (نیاز به ویندوز)
+  - [x] benchmark نهایی. (`reports/TEST-RESULTS/bench-report.json` و `reports/TEST-RESULTS/shadow-report.json`)
   - [ ] build installer x64.
   - [ ] نصب و اجرای installer ساخته‌شده.
 - [!] `P10-T03` تست نصب روی محیط پاک یا user profile جدا.
@@ -1053,15 +1053,15 @@ https://github.com/Emad211/hamgam
   - [ ] به‌روزرسانی نسخه قبلی در صورت امکان.
   - [ ] حفظ اسکریپت و تنظیمات.
   - [ ] uninstall بدون حذف داده کاربر مگر طبق رفتار روشن و مستند.
-- [!] `P10-T04` تهیه گزارش نهایی.
-  - [ ] قابلیت‌های تکمیل‌شده.
-  - [ ] تست‌های اجراشده و آمار.
-  - [ ] معیارهای latency و منابع.
-  - [ ] نتایج ASR انگلیسی و فارسی.
-  - [ ] محدودیت‌های واقعی و تست‌های غیرقابل‌اجرا.
-  - [ ] روش نصب، شروع و انتخاب مدل.
-  - [ ] مسیر installer و checksum.
-  - [ ] commit نهایی و tag شخصی.
+- [-] `P10-T04` تهیه گزارش نهایی.
+  - [x] قابلیت‌های تکمیل‌شده. (`reports/FINAL-RELEASE-REPORT.md`)
+  - [x] تست‌های اجراشده و آمار. (همان گزارش، بخش آمار تست)
+  - [x] معیارهای latency و منابع. (`reports/PERFORMANCE-REPORT.md`، `reports/TEST-RESULTS/bench-report.json`، `reports/TEST-RESULTS/soak-report.json`)
+  - [x] نتایج ASR انگلیسی و فارسی. (`reports/SPEECH-TESTS.md`، `reports/TEST-RESULTS/asr-report.json`)
+  - [x] محدودیت‌های واقعی و تست‌های غیرقابل‌اجرا. (`reports/WINDOWS-HANDOFF.md`)
+  - [x] روش نصب، شروع و انتخاب مدل. (همان گزارش، بخش نصب و شروع)
+  - [ ] مسیر installer و checksum. (installer ساخته نشده؛ نیاز به ویندوز)
+  - [ ] commit نهایی و tag شخصی. (پس از پایان کارها)
 - [!] `P10-T05` تثبیت نسخه.
   - [ ] commit نهایی.
   - [ ] برچسب نسخه شخصی بدون جعل نسخه upstream.
@@ -1182,6 +1182,9 @@ https://github.com/Emad211/hamgam
 | D-013 | 2026-12-23 | محیط کامپایل Rust | نصب apt مسدود بود؛ کتابخانه‌ها در مخزن Ubuntu به‌صورت `.deb` موجودند | بسته‌ها از مخزن اوبونتو (noble) دانلود، وابستگی‌ها بازگشتی حل و در `/tmp/uidx/sysroot` باز شدند؛ `PKG_CONFIG_PATH` و مسیر include/lib به همان ریشه اشاره می‌کند | ریشه در `/tmp` است و با ریست از دست می‌رود؛ روش بازتولید در `reports/WINDOWS-HANDOFF.md` آمده است |
 | D-014 | 2026-12-23 | پایداری تنظیمات | مقدار خراب در `localStorage` می‌توانست UI را با نوع اشتباه بشکند | نگهبان رشته‌ای `src/lib/settingsGuard.ts` قبل از استفاده اعتبارسنجی می‌کند؛ مقدار ردشده دور ریخته نمی‌شود و زیر `vocal-teleprompter:broken:<key>` ذخیره می‌شود | هر کلید جدید نیاز به نگهبان دارد؛ کلیدهای broken در پاکسازی عمومی می‌مانند |
 | D-015 | 2026-12-23 | اعتبارسنجی مدل ASR | checksum رسمی مدل‌های Vosk منتشر نمی‌شود | مدل فقط وقتی «نصب‌شده» است که پوشه‌های `am/` و `conf/` موجود باشند؛ zip ناقص `download-incomplete` و مدل ناقص `model-incomplete` برمی‌گرداند؛ مدل قبلی فقط بعد از اعتبارسنجی مدل جدید جایگزین می‌شود | المنبع checksum در آینده قابل افزودن است؛ تا آن زمان این بررسی فقط ساختار را می‌سنجد |
+| D-019 | 2026-12-25 | رفتار موتور وقتی زبان عوض می‌شود | متن نیمه‌شنیده در زبان قبلی، اگر نگه داشته شود، به اولین کلمات زبان تازه می‌چسبد و جای نادرست می‌دهد | یک `UtteranceFeed` هم بافر و هم زبان را نگه می‌دارد و با تغییر زبان بافر را پاک می‌کند (`src/lib/utteranceFeed.ts`، `src/hooks/useScriptMatcher.ts`) | تست در `scripts/align/resilience.test.ts`؛ تغییر زبان موقعیت را عوض نمی‌کند |
+| D-020 | 2026-12-25 | شبیه‌سازی خطاهای فایل و دیسک | دیسک کاملاً پر و فایلی که برنامه دیگری قفل کرده در این محیط ساخته نمی‌شود | همان شاخه‌های خطا با ورودی واقعی تست شد: zip آسیب‌دیده، zip ناقص، پوشه فقط-خواندنی، مدل ناموجود (`src-tauri/tests/resilience.rs`)؛ جابه‌جایی مدل هم امن و برگشت‌پذیر شد | شرایط واقعی سیستم‌عامل (دیسک پر، فایل قفل‌شده) در فهرست کارهای ویندوز می‌ماند |
+| D-021 | 2026-12-25 | نتیجه soak ۶۰ دقیقه‌ای | اجرای ۶۰ دقیقه‌ای رشد حافظه نگه‌داشته‌شده ۱۹٫۴۴ مگابایت داد و از حد ۱۰ گذشت، ولی ۸ دقیقه ۲٫۳۷ و ۳۰ دقیقه ۷٫۹۹ داد | روند خطی حدود ۰٫۳ مگابایت در دقیقه؛ probe جداگانه روی `align`، `normalize` و `UtteranceBuffer` هیچ رشد نگه‌داشته‌ای نشان نداد | تسک تیک نمی‌خورد؛ علت نامعلوم در محدودیت‌ها و گزارش نهایی ثبت شد |
 | D-018 | 2026-12-25 | سنجش حافظه در soak | رشد خام heap با collection بالا و پایین می‌رود؛ مقایسه مستقیم اول و آخر نتیجه دروغ می‌داد (۵۴ مگابایت بدون GC اجباری) | نمونه هر ۵ ثانیه با `NODE_OPTIONS=--expose-gc` و `gc()` گرفته می‌شود و کم‌ترین مقدار یک‌سوم اول با یک‌سوم آخر مقایسه می‌شود؛ حد ۱۰ مگابایت | بدون `--expose-gc` عدد خام گزارش می‌شود و ادعای leak نمی‌شود |
 | D-017 | 2026-12-24 | لاگ و crash report | برنامه فایل لاگ نمی‌نویسد و crash reporter ندارد؛ فقط چند پیام کوتاه `console` برای عیب‌یابی است و هیچ جا متن اسکریپت یا صدا فرستاده نمی‌شود | rotation و پاکسازی گزارش خطا لازم نیست؛ افزودن لاگ فایلی تصمیم جدا می‌خواهد | اگر بعداً لاگ فایلی اضافه شد، این تصمیم باید بازبینی شود |
 | D-016 | 2026-12-24 | کف دقت تست گفتار | تست Rust روی WAV مصنوعی: فارسی بدون واژگان ۷۶٪، با واژگان اسکریپت ۹۰٪؛ اپ همیشه با واژگان اسکریپت گوش می‌دهد (`useSpeech.ts` → `vocabulary`) | کف ۸۰٪ روی مسیر واقعی (با واژگان) اعمال می‌شود و کف ۷۰٪ روی decode آزاد به‌عنوان بررسی سلامت | عدد decode آزاد ضعیف می‌ماند؛ ضبط صداي انسان باید دوباره سنجیده شود |
@@ -1245,24 +1248,25 @@ https://github.com/Emad211/hamgam
 | فاز 0 – تثبیت سورس و محیط | [!] | 2026-12-23 | `reports/BASELINE-REPORT.md` | رابط TypeScript کامل تست شد؛ Rust و Windows در محیط نیست |
 | فاز 1 – ممیزی عمیق سورس | [x] | 2026-12-23 | `reports/SOURCE-AUDIT.md` | — |
 | فاز 2 – آزمایشگاه تست | [x] | 2026-12-23 | `reports/TEST-INFRASTRUCTURE.md`، `reports/SPEECH-TESTS.md` | سطح A کامل؛ سطح B/C با Vosk واقعی روی en/es/fa (مرز JSON)؛ سطح D نیاز به Windows |
-| فاز 3 – پژوهش الگوریتم | [x] | 2026-12-23 | `reports/ALIGNMENT-RESEARCH.md` | تصمیم D-004 تا D-007 |
+| فاز 3 – پژوهش الگوریتم | [x] | 2026-12-25 | `reports/ALIGNMENT-RESEARCH.md`، `reports/TEST-RESULTS/shadow-report.json` | تصمیم D-004 تا D-007؛ benchmark رقابتی دو موتور روی ۱۴ سناریو |
 | فاز 4 – موتور تطبیق | [x] | 2026-12-23 | `reports/ALIGNMENT-ENGINE.md`، `reports/TEST-RESULTS/shadow-report.json` | موتور جدید با candidate/confidence/skip/backtrack؛ بدون افت در سناریوها |
 | فاز 5 – رفتار گفتار | [x] | 2026-12-23 | `src/lib/utterance.test.ts`، `scripts/align/stream.test.ts` | مکث، تکرار final، partial دیررس و پنجره محدود تست شد؛ soak فقط ۳ دقیقه |
 | فاز 6 – پشتیبانی فارسی | [x] | 2026-12-23 | `reports/PERSIAN-SUPPORT-REPORT.md`، `reports/SPEECH-TESTS.md` | ASR فارسی روی WAV مصنوعی: WER با واژگان ۲۰٫۷٪؛ آینه‌کردن چیدمان انجام نشد |
 | فاز 7 – Windows و UI | [!] | — | — | Windows در محیط نیست |
-| فاز 8 – عملکرد و پایداری | [-] | 2026-12-25 | `reports/TEST-RESULTS/bench-report.json`، `reports/TEST-RESULTS/soak-report.json` | latency ۵۰۰ تا ۱۰k توکن اندازه‌گیری شد؛ soak ۳ دقیقه، نه ۳۰ دقیقه |
-| فاز 9 – بازیابی و خطاپذیری | [-] | 2026-12-24 | `reports/TEST-RESULTS/cargo-test.md`، `reports/WINDOWS-HANDOFF.md` | ۳۱ تست Rust پاس؛ نگهبان تنظیمات و اعتبارسنجی مدل تست دارند؛ crash واقعی، فایل قفل‌شده و دیسک پر قابل شبیه‌سازی نبود |
+| فاز 8 – عملکرد و پایداری | [-] | 2026-12-25 | `reports/TEST-RESULTS/bench-report.json`، `reports/TEST-RESULTS/soak-report-8min.json`، `-30min`، `-60min` | latency ۵۰۰ تا ۱۰k توکن اندازه‌گیری شد؛ soak ۳۰ دقیقه پاس شد؛ soak ۶۰ دقیقه جای خود را نگه داشت ولی رشد حافظه ۱۹٫۴۴ مگابایت از حد گذشت (D-021) |
+| فاز 9 – بازیابی و خطاپذیری | [-] | 2026-12-25 | `reports/TEST-RESULTS/cargo-test.md`، `reports/WINDOWS-HANDOFF.md` | ۴۰ تست Rust پاس؛ خطاهای مدل/نصب/جریان با zip آسیب‌دیده، پوشه بدون اجازه نوشتن، جریان نصفه و سکوت تست شد؛ دیسک کاملاً پر، فایل قفل‌شده واقعی و kill فرایند تست نشد (D-020) |
 | فاز 10 – نسخه نهایی | [!] | 2026-12-23 | `reports/FINAL-RELEASE-REPORT.md` | build وب سبز است؛ installer، tag و تست نصب نیاز به Windows دارند |
 
 **آخرین تسک فعال:** فاز ۷ و ۱۰ — هر دو به Windows نیاز دارند. فهرست کارهای ویندوز در `reports/WINDOWS-HANDOFF.md` است.
 
-**آخرین نقطه پایدار تأییدشده:** `pnpm test` (۲۵۷ تست / ۳۴ فایل)، `pnpm test:align` (۴۰ تست / ۵ فایل)، `tsc`، `eslint`، `prettier` و `pnpm build` بدون خطا؛ `cargo test` با sysroot اوبونتو: ۳۱ تست Rust پاس (۲۰ unit، ۷ `models`، ۴ `speech`)، هیچ شکستی نبود (`reports/TEST-RESULTS/cargo-test.md`).
+**آخرین نقطه پایدار تأییدشده:** `vitest` کامل ۲۶۸ تست پاس و ۱ اسکیپ (۳۶ فایل)، `tsc`، `eslint src`، `prettier --check src scripts`، `cargo fmt --check` و `vite build` بدون خطا؛ `cargo test` با sysroot اوبونتو: ۴۰ تست Rust پاس (۲۰ unit، ۷ `models`، ۹ `resilience`، ۴ `speech`)، هیچ شکستی نبود (`reports/TEST-RESULTS/cargo-test.md`). تنها اجرای ناموفق، soak ۶۰ دقیقه‌ای است که به‌خاطر رشد حافظه رد شد (D-021).
 
 **محدودیت‌های باز:**
 
 1. Windows در دسترس نیست؛ installer، پنجره، capture exclusion و مجوز میکروفون تست نشد.
 2. هیچ ضبط صدای انسان استفاده نشد؛ همه اعداد گفتار مربوط به صدای مصنوعی است.
 3. محیط sandbox ۲ هسته و ۴ گیگابایت رم دارد؛ اعداد عملکرد فقط نشانه‌ای هستند.
-4. فایل قفل‌شده، فضای دیسک ناکافی و crash واقعی قابل شبیه‌سازی نبودند؛ فقط مسیرهای خطای کد تست شدند.
+4. فایل قفل‌شده واقعی، دیسک کاملاً پر و کشته‌شدن ناگهانی فرایند قابل شبیه‌سازی نبودند؛ مسیرهای خطای کد با zip آسیب‌دیده، پوشه بدون اجازه نوشتن، جریان نصفه و سکوت تست شدند (D-020).
+4.1. soak ۶۰ دقیقه‌ای رد شد: جای خود را نگه داشت ولی حافظه نگه‌داشته‌شده ۱۹٫۴۴ مگابایت رشد کرد و علت پیدا نشد (D-021).
 5. checksum رسمی مدل‌های Vosk منتشر نمی‌شود؛ اعتبارسنجی ساختار مدل جایگزین شد (D-015).
 6. ریشه کامپایل Rust در `/tmp/uidx` است و با ریست محیط پاک می‌شود؛ روش بازتولید در `reports/WINDOWS-HANDOFF.md`.

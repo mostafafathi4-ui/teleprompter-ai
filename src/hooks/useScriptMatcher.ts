@@ -1,8 +1,7 @@
 import { useState, useCallback, useRef, useMemo } from 'react'
-import { splitWords } from '../lib/segment'
 import { nextPosition, normalize } from '../lib/matcher'
 import { align, type MatchEvent } from '../lib/alignment'
-import { UtteranceBuffer } from '../lib/utterance'
+import { UtteranceFeed } from '../lib/utteranceFeed'
 
 // Counters for the debug panel: they never hold the words themselves
 export interface MatchStats {
@@ -20,7 +19,7 @@ export function useScriptMatcher(scriptWords: string[], language: string) {
     // (click, arrows, slide buttons) as the spot to continue from
     const [heard, setHeard] = useState(false)
     const currentRef = useRef(-1)
-    const bufferRef = useRef(new UtteranceBuffer())
+    const feedRef = useRef(new UtteranceFeed(language))
     const stats = useRef<MatchStats>({
         advances: 0,
         jumps: 0,
@@ -40,8 +39,9 @@ export function useScriptMatcher(scriptWords: string[], language: string) {
     const processTranscript = useCallback(
         (transcript: string, isFinal = false) => {
             const current = currentRef.current
-            const window = bufferRef.current.feed(transcript, isFinal)
-            const spoken = splitWords(window.join(' '), language).map(normalize).filter(Boolean)
+            // A changed language starts a new utterance
+            feedRef.current.setLanguage(language)
+            const spoken = feedRef.current.feed(transcript, isFinal)
             if (!spoken.length) return
             let result: { position: number; event: MatchEvent }
             try {
@@ -70,14 +70,14 @@ export function useScriptMatcher(scriptWords: string[], language: string) {
     )
 
     const reset = useCallback(() => {
-        bufferRef.current.reset()
+        feedRef.current.reset()
         moveTo(-1, false)
     }, [moveTo])
 
     // Manual repositioning; matching resumes from the chosen word
     const jumpTo = useCallback(
         (index: number) => {
-            bufferRef.current.reset()
+            feedRef.current.reset()
             moveTo(Math.max(-1, Math.min(index, scriptWords.length - 1)), false)
         },
         [moveTo, scriptWords.length],

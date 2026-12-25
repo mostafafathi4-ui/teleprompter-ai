@@ -1,9 +1,28 @@
 {
-  "generatedAt": "2026-12-23T23:02:27.661Z",
+  "generatedAt": "2026-12-25T08:41:06.269Z",
   "engines": [
     "align (used by the app)",
     "matcher.nextPosition (fallback)"
   ],
+  "unit": "one run of all scenarios on this machine",
+  "summary": {
+    "scenarios": 14,
+    "align": {
+      "ms": 12.09,
+      "passed": 14,
+      "backwards": 1,
+      "maxJump": 32,
+      "worst": []
+    },
+    "classic": {
+      "ms": 4.83,
+      "passed": 14,
+      "backwards": 1,
+      "maxJump": 20,
+      "worst": []
+    },
+    "disagreements": []
+  },
   "results": [
     {
       "name": "read-through",
@@ -12,11 +31,15 @@
       "expected": 64,
       "detailed": {
         "pass": true,
-        "position": 64
+        "position": 64,
+        "backwards": 0,
+        "maxJump": 2
       },
       "classic": {
         "pass": true,
-        "position": 64
+        "position": 64,
+        "backwards": 0,
+        "maxJump": 1
       },
       "agree": true
     },
@@ -27,11 +50,15 @@
       "expected": 64,
       "detailed": {
         "pass": true,
-        "position": 64
+        "position": 64,
+        "backwards": 0,
+        "maxJump": 2
       },
       "classic": {
         "pass": true,
-        "position": 64
+        "position": 64,
+        "backwards": 0,
+        "maxJump": 1
       },
       "agree": true
     },
@@ -42,11 +69,15 @@
       "expected": 14,
       "detailed": {
         "pass": true,
-        "position": 14
+        "position": 14,
+        "backwards": 0,
+        "maxJump": 2
       },
       "classic": {
         "pass": true,
-        "position": 14
+        "position": 14,
+        "backwards": 0,
+        "maxJump": 1
       },
       "agree": true
     },
@@ -57,11 +88,15 @@
       "expected": 36,
       "detailed": {
         "pass": true,
-        "position": 36
+        "position": 36,
+        "backwards": 0,
+        "maxJump": 32
       },
       "classic": {
         "pass": true,
-        "position": 36
+        "position": 36,
+        "backwards": 0,
+        "maxJump": 20
       },
       "agree": true
     },
@@ -72,11 +107,15 @@
       "expected": 2,
       "detailed": {
         "pass": true,
-        "position": 2
+        "position": 2,
+        "backwards": 0,
+        "maxJump": 2
       },
       "classic": {
         "pass": true,
-        "position": 2
+        "position": 2,
+        "backwards": 0,
+        "maxJump": 1
       },
       "agree": true
     },
@@ -87,11 +126,15 @@
       "expected": 28,
       "detailed": {
         "pass": true,
-        "position": 28
+        "position": 28,
+        "backwards": 0,
+        "maxJump": 4
       },
       "classic": {
         "pass": true,
-        "position": 28
+        "position": 28,
+        "backwards": 0,
+        "maxJump": 3
       },
       "agree": true
     },
@@ -102,11 +145,15 @@
       "expected": 16,
       "detailed": {
         "pass": true,
-        "position": 16
+        "position": 16,
+        "backwards": 0,
+        "maxJump": 2
       },
       "classic": {
         "pass": true,
-        "position": 16
+        "position": 16,
+        "backwards": 0,
+        "maxJump": 1
       },
       "agree": true
     },
@@ -117,11 +164,15 @@
       "expected": 8,
       "detailed": {
         "pass": true,
-        "position": 8
+        "position": 8,
+        "backwards": 1,
+        "maxJump": 2
       },
       "classic": {
         "pass": true,
-        "position": 8
+        "position": 8,
+        "backwards": 1,
+        "maxJump": 1
       },
       "agree": true
     },
@@ -132,11 +183,15 @@
       "expected": 28,
       "detailed": {
         "pass": true,
-        "position": 28
+        "position": 28,
+        "backwards": 0,
+        "maxJump": 3
       },
       "classic": {
         "pass": true,
-        "position": 28
+        "position": 28,
+        "backwards": 0,
+        "maxJump": 2
       },
       "agree": true
     },
@@ -147,11 +202,15 @@
       "expected": 8,
       "detailed": {
         "pass": true,
-        "position": 8
+        "position": 8,
+        "backwards": 0,
+        "maxJump": 5
       },
       "classic": {
         "pass": true,
-        "position": 8
+        "position": 8,
+        "backwards": 0,
+        "maxJump": 3
       },
       "agree": true
     },
@@ -162,11 +221,15 @@
       "expected": 52,
       "detailed": {
         "pass": true,
-        "position": 52
+        "position": 52,
+        "backwards": 0,
+        "maxJump": 2
       },
       "classic": {
         "pass": true,
-        "position": 52
+        "position": 52,
+        "backwards": 0,
+        "maxJump": 1
       },
       "agree": true
     },
@@ -177,11 +240,15 @@
       "expected": 38,
       "detailed": {
         "pass": true,
-        "position": 38
+        "position": 38,
+        "backwards": 0,
+        "maxJump": 18
       },
       "classic": {
         "pass": true,
-        "position": 38
+        "position": 38,
+        "backwards": 0,
+        "maxJump": 17
       },
       "agree": true
     },
@@ -192,11 +259,15 @@
       "expected": 20,
       "detailed": {
         "pass": true,
-        "position": 20
+        "position": 20,
+        "backwards": 0,
+        "maxJump": 2
       },
       "classic": {
         "pass": true,
-        "position": 20
+        "position": 20,
+        "backwards": 0,
+        "maxJump": 1
       },
       "agree": true
     },
@@ -207,11 +278,15 @@
       "expected": -1,
       "detailed": {
         "pass": true,
-        "position": -1
+        "position": -1,
+        "backwards": 0,
+        "maxJump": 0
       },
       "classic": {
         "pass": true,
-        "position": -1
+        "position": -1,
+        "backwards": 0,
+        "maxJump": 0
       },
       "agree": true
     }

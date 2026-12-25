@@ -172,6 +172,15 @@ fn fetch_zip(app: &AppHandle, language: &str, name: &str, dir: &Path) -> Result<
         return Err("download-incomplete".to_string());
     }
 
+    install_zip(bytes, dir, name)
+}
+
+/// Unpacks a downloaded model, checks that it is whole, and only then puts it
+/// in place. A damaged zip, a folder that cannot be written, or a model cut
+/// short by a full disk leaves no half model behind and never replaces one that
+/// works: the old folder is moved aside first and put back if the new one
+/// cannot take its place (Windows refuses to replace a folder in use).
+pub fn install_zip(bytes: Vec<u8>, dir: &Path, name: &str) -> Result<(), String> {
     let staging = dir.join(format!(".{name}.partial"));
     let _ = std::fs::remove_dir_all(&staging);
     zip::ZipArchive::new(std::io::Cursor::new(bytes))
@@ -188,10 +197,23 @@ fn fetch_zip(app: &AppHandle, language: &str, name: &str, dir: &Path) -> Result<
     }
 
     let final_dir = dir.join(name);
-    if final_dir.exists() {
-        let _ = std::fs::remove_dir_all(&final_dir);
+    let backup = dir.join(format!(".{name}.old"));
+    let _ = std::fs::remove_dir_all(&backup);
+    let had_old = final_dir.exists();
+    if had_old {
+        if let Err(e) = std::fs::rename(&final_dir, &backup) {
+            let _ = std::fs::remove_dir_all(&staging);
+            return Err(format!("model-folder: {e}"));
+        }
     }
-    std::fs::rename(&unpacked, &final_dir).map_err(|e| format!("model-folder: {e}"))?;
+    if let Err(e) = std::fs::rename(&unpacked, &final_dir) {
+        if had_old {
+            let _ = std::fs::rename(&backup, &final_dir);
+        }
+        let _ = std::fs::remove_dir_all(&staging);
+        return Err(format!("model-folder: {e}"));
+    }
+    let _ = std::fs::remove_dir_all(&backup);
     let _ = std::fs::remove_dir_all(&staging);
     Ok(())
 }
