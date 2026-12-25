@@ -30,6 +30,7 @@ measured, and what is not.
 | Rust tests, 40 of them, none failing | `reports/TEST-RESULTS/cargo-test.md` |
 | Model download: retry, truncated zip, incomplete model, no overwrite of a good model | `src-tauri/src/speech/models.rs`, `src-tauri/tests/models.rs` |
 | Corrupt or old stored settings cannot break the UI, and the bad value is kept | `src/lib/settingsGuard.ts`, `src/hooks/usePersistentState.ts` |
+| Settings window and prompter drawn in Chromium with a mocked native layer: Persian interface kept across a reload, opacity, line spacing, text width and 44 px font written and then applied in the prompter | `reports/TEST-RESULTS/ui-browser-report.md`; not the Windows app, see decision D-024 |
 
 Measured in this branch: script-vocabulary WER — English 13.8 %, Spanish
 20.0 %, Persian 20.7 % — on **synthetic** speech of the fixture scripts. The
@@ -47,6 +48,7 @@ early because the recognizer misheard the last word). The matcher costs
 | Human speech, human WER | honest accuracy claim | all recordings are synthetic |
 | Real full disk, a file locked by another program, a process kill | robustness | the branches they reach are tested with a damaged zip, an incomplete zip and a read-only folder; the operating-system condition itself needs Windows — decision D-020 |
 | Script and settings kept across an update | install test | needs an installer and a previous version installed |
+| Script editing, speech start/stop, highlight, cue separators and shortcuts in the drawn window | interface check | the Chromium run could not click the edit item; the rest needs the native engine — decision D-024 |
 | Official model checksum | integrity | Vosk publishes no checksum, so only the model's structure is checked |
 | Interface layout mirrored for RTL | polish | flipping an unviewed layout is riskier than leaving it |
 
