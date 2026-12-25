@@ -834,12 +834,12 @@ https://github.com/Emad211/hamgam
   - [x] UI در زمان low-confidence قفل یا پرش نکند.
   - [x] هنگام مکث موقعیت نمایشی ثابت بماند.
   - [x] زمان تغییر highlight ثبت شود.
-- [-] `P5-T07` تست‌های ترکیبی و soak.
-  - [ ] مکث + تکرار.
-  - [ ] بداهه + skip.
-  - [ ] retake + عبارت مشابه.
-  - [ ] ASR error + recovery.
-  - [ ] اجرای 30 تا 60 دقیقه.
+- [x] `P5-T07` تست‌های ترکیبی و soak.
+  - [x] مکث + تکرار. (`short-pause-keeps-position`، `repeated-phrase-does-not-jump`، تست `holds the confirmed place through a long pause`)
+  - [x] بداهه + skip. (`skipped-words`، `ad-lib-words`)
+  - [x] retake + عبارت مشابه. (`retake-previous-sentence`)
+  - [x] ASR error + recovery. (`misheard-words`، `does not lose the place on a jumble of partial and final events`)
+  - [x] اجرای 30 تا 60 دقیقه. (soak ۳۰ دقیقه‌ای پاس شد — `reports/TEST-RESULTS/soak-report.json`)
 
 **Gate فاز:** تمام سناریوهای رفتاری باید روی matcher واقعی و در حد امکان زنجیره ASR واقعی تست شده باشند.
 
@@ -892,9 +892,9 @@ https://github.com/Emad211/hamgam
   - [x] تست زنجیره صوت تا highlight.
   - [x] تست متن کوتاه، بلند، نیم‌فاصله و ترکیبی.
 - [!] `P6-T07` حفظ زبان‌های قبلی.
-  - [ ] تست هر زبان موجود که fixture دارد.
+  - [x] تست هر زبان موجود که fixture دارد. (`tests/speech.rs` با Vosk واقعی روی en-US، es-ES و fa-IR)
   - [ ] تست انتخاب/تغییر مدل.
-  - [ ] تست خرابی یا نبود مدل.
+  - [x] تست خرابی یا نبود مدل. (`tests/models.rs`؛ نبود مدل `model-missing`)
   - [ ] تست restart و offline.
 
 **Gate فاز:** زبان فارسی باید قابل انتخاب و مدل آن قابل دریافت و اجرای آفلاین باشد. کیفیت ASR فارسی را فقط بر اساس نتیجه صوت‌های واقعی مجاز ارزیابی کن؛ اگر corpus محدود است، میزان اطمینان نتیجه را صریح ثبت کن.
@@ -1033,11 +1033,11 @@ https://github.com/Emad211/hamgam
 **هدف:** خروجی قابل نصب، قابل استفاده و مستند تحویل شود.
 
 - [!] `P10-T01` پاک‌سازی و بازبینی نهایی.
-  - [ ] کد dead/آزمایشی حذف شود، مگر fixture یا benchmark ضروری.
+  - [x] کد dead/آزمایشی حذف شود، مگر fixture یا benchmark ضروری. (فایل موقت `heap-probe.test.ts` پاک شد)
   - [ ] flagهای آزمایشی تعیین تکلیف شوند.
   - [ ] dependency بلااستفاده حذف شود.
-  - [ ] مجوز و notice همه وابستگی‌ها و مدل‌ها بازبینی شود.
-  - [ ] هیچ secret یا فایل شخصی داخل package نباشد.
+  - [x] مجوز و notice همه وابستگی‌ها و مدل‌ها بازبینی شود. (`reports/THIRD-PARTY-NOTICES.md`)
+  - [x] هیچ secret یا فایل شخصی داخل package نباشد. (اسکن الگوی کلید/توکن/رمز در `src` و `src-tauri/src` چیزی پیدا نکرد)
 - [!] `P10-T02` Build و تست Release.
   - [ ] formatter/linter/typecheck.
   - [ ] unit/integration/regression.
