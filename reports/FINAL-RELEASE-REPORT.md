@@ -16,7 +16,7 @@ measured, and what is not.
 | Shadow comparison, new engine vs old | `scripts/align/shadow.test.ts`, `reports/TEST-RESULTS/shadow-report.json` |
 | Transcript stream: pause, repeated final, late partial | `src/lib/utterance.ts`, `scripts/align/stream.test.ts` |
 | Matcher latency at 500–10 000 tokens | `reports/TEST-RESULTS/bench-report.json` |
-| Short soak run | `reports/TEST-RESULTS/soak-report.json` |
+| 30-minute soak, 120 million updates, no unbounded memory | `reports/TEST-RESULTS/soak-report.json` |
 | Real Vosk on real WAV, three languages | `scripts/asr/`, `reports/SPEECH-TESTS.md`, `reports/TEST-RESULTS/speech-chain-report.md` |
 | Persian interface | `src/i18n/fa.ts`, selectable in settings |
 | Right-to-left script text | `src/lib/direction.ts`, applied in `src/App.tsx` |
@@ -41,7 +41,8 @@ early because the recognizer misheard the last word). The matcher costs
 | Installer (MSI/NSIS), install test | release | no Windows, no WebView2, no bundler target |
 | Window, capture-exclusion, microphone permission tests | release | no Windows display, no microphone |
 | Human speech, human WER | honest accuracy claim | all recordings are synthetic |
-| 30–60 minute soak | stability claim | only a 3-minute soak was run here |
+| 60-minute soak | stronger stability claim | the 30-minute soak passed; an hour was not run |
+| Script and language change during a soak, input cut and restored, crash and restart | full stability claim | the soak covers one script and no input loss |
 | Phase 9: locked file, full disk, real crash, log rotation | robustness | these need a real disk and a real process kill; the code paths are there but not tried |
 | Official model checksum | integrity | Vosk publishes no checksum, so only the model's structure is checked |
 | Interface layout mirrored for RTL | polish | flipping an unviewed layout is riskier than leaving it |
@@ -59,7 +60,7 @@ python3 scripts/asr/run_asr.py --models /tmp/models
 npx vitest run scripts/asr
 
 # the long soak (minutes)
-SOAK=1 ALIGN_REPORT=1 SOAK_MINUTES=3 npx vitest run scripts/align/soak.test.ts
+NODE_OPTIONS=--expose-gc SOAK=1 ALIGN_REPORT=1 SOAK_MINUTES=30 npx vitest run scripts/align/soak.test.ts
 ```
 
 On Windows, with Rust and the Tauri prerequisites:

@@ -37,8 +37,20 @@ describe.skipIf(process.env.SOAK !== '1')(`matcher soak (${MINUTES} min)`, () =>
             let updates = 0
             let furthest = -1
             const seen: number[] = []
+            // The heap rises between collections and drops when one runs, so
+            // only the low point of each stretch shows real growth
+            const heap: number[] = []
+            let sampledAt = started
+            // With `node --expose-gc` (NODE_OPTIONS=--expose-gc) the sample is
+            // taken after a forced collection, which shows what is retained
+            const collect = (globalThis as { gc?: () => void }).gc
 
             while ((performance.now() - started) / 60000 < MINUTES) {
+                if (performance.now() - sampledAt >= 5000) {
+                    sampledAt = performance.now()
+                    collect?.()
+                    heap.push(process.memoryUsage().heapUsed / (1024 * 1024))
+                }
                 position = -1
                 buffer.reset()
                 for (let s = 0; s < sentences.length; s++) {
@@ -62,6 +74,13 @@ describe.skipIf(process.env.SOAK !== '1')(`matcher soak (${MINUTES} min)`, () =>
 
             const minutes = (performance.now() - started) / 60000
             const heapGrowth = (process.memoryUsage().heapUsed - heapStart) / (1024 * 1024)
+            // Low-water marks of the first and the last third, after a warm-up
+            const warmup = Math.max(10, MINUTES * 6)
+            const warm = heap.filter((_, i) => i * 5 >= warmup)
+            const third = Math.max(1, Math.floor(warm.length / 3))
+            const baselineStart = warm.length ? Math.min(...warm.slice(0, third)) : 0
+            const baselineEnd = warm.length ? Math.min(...warm.slice(-third)) : 0
+            const baselineGrowth = baselineEnd - baselineStart
             const report = {
                 generatedAt: new Date().toISOString(),
                 minutes: Number(minutes.toFixed(2)),
@@ -72,6 +91,9 @@ describe.skipIf(process.env.SOAK !== '1')(`matcher soak (${MINUTES} min)`, () =>
                 furthestPosition: furthest,
                 endedOnLastSentence: seen.every((p) => p >= SCRIPT.length - 20),
                 heapGrowthMb: Number(heapGrowth.toFixed(2)),
+                forcedCollection: Boolean(collect),
+                heapSamplesMb: heap.map((mb) => Number(mb.toFixed(1))),
+                baselineGrowthMb: Number(baselineGrowth.toFixed(2)),
             }
             if (process.env.ALIGN_REPORT === '1') {
                 mkdirSync('reports/TEST-RESULTS', { recursive: true })
@@ -83,8 +105,9 @@ describe.skipIf(process.env.SOAK !== '1')(`matcher soak (${MINUTES} min)`, () =>
             console.log('soak:', report)
             expect(report.updates).toBeGreaterThan(1000)
             expect(report.endedOnLastSentence).toBe(true)
-            // No unbounded growth: a few megabytes over minutes is fine, tens are not
-            expect(heapGrowth).toBeLessThan(50)
+            // No unbounded growth: the collected heap must not climb. The raw
+            // figure swings with the collector, so it is recorded, not asserted
+            expect(baselineGrowth).toBeLessThan(10)
         },
         MINUTES * 60_000 + 60_000,
     )
