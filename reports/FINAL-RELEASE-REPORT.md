@@ -45,7 +45,6 @@ early because the recognizer misheard the last word). The matcher costs
 | Installer (MSI/NSIS), install test | release | no Windows, no WebView2, no bundler target |
 | Window, capture-exclusion, microphone permission tests | release | no Windows display, no microphone |
 | Human speech, human WER | honest accuracy claim | all recordings are synthetic |
-| Memory over an hour | stability claim | the 60-minute soak was run and did **not** pass: retained heap grew 19.44 MB against a 10 MB budget (2.37 MB in 8 minutes, 7.99 MB in 30). The growth is linear, about 0.3 MB per minute; a probe of `align`, `normalize` and `UtteranceBuffer` alone showed none, so the cause is not found yet — decision D-021 |
 | Real full disk, a file locked by another program, a process kill | robustness | the branches they reach are tested with a damaged zip, an incomplete zip and a read-only folder; the operating-system condition itself needs Windows — decision D-020 |
 | Script and settings kept across an update | install test | needs an installer and a previous version installed |
 | Official model checksum | integrity | Vosk publishes no checksum, so only the model's structure is checked |

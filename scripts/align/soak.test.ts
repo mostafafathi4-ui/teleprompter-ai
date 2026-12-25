@@ -36,7 +36,10 @@ describe.skipIf(process.env.SOAK !== '1')(`matcher soak (${MINUTES} min)`, () =>
             const heapStart = process.memoryUsage().heapUsed
             let updates = 0
             let furthest = -1
-            const seen: number[] = []
+            // Counters, not an array: one stored entry per loop would itself be
+            // a growing allocation and would show up as a leak (see P8-T04)
+            let loops = 0
+            let endedOnLastSentence = 0
             // The heap rises between collections and drops when one runs, so
             // only the low point of each stretch shows real growth
             const heap: number[] = []
@@ -69,7 +72,8 @@ describe.skipIf(process.env.SOAK !== '1')(`matcher soak (${MINUTES} min)`, () =>
                     }
                     furthest = Math.max(furthest, position)
                 }
-                seen.push(position)
+                loops++
+                if (position >= SCRIPT.length - 20) endedOnLastSentence++
             }
 
             const minutes = (performance.now() - started) / 60000
@@ -89,7 +93,8 @@ describe.skipIf(process.env.SOAK !== '1')(`matcher soak (${MINUTES} min)`, () =>
                 scriptWords: SCRIPT.length,
                 lastPosition: position,
                 furthestPosition: furthest,
-                endedOnLastSentence: seen.every((p) => p >= SCRIPT.length - 20),
+                loops,
+                endedOnLastSentence: loops > 0 && endedOnLastSentence === loops,
                 heapGrowthMb: Number(heapGrowth.toFixed(2)),
                 forcedCollection: Boolean(collect),
                 heapSamplesMb: heap.map((mb) => Number(mb.toFixed(1))),
