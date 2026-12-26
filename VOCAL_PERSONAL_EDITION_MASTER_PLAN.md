@@ -903,19 +903,21 @@ https://github.com/Emad211/hamgam
 
 **هدف:** بررسی نسخه واقعی برنامه ساخته‌شده، نه فقط توابع داخلی.
 
-- [ ] `P7-T01` ساخت نسخه اجرایی و نصب در محیط تست.
+> **وضعیت: در انتظار ویندوز.** هیچ تسکی از این فاز در محیط لینوکس قابل اجرا نیست (نه WebKitGTK، نه نمایشگر، نه میکروفون). گام‌به‌گام ادامه در `reports/WINDOWS-HANDOFF.md` است. فقط دو زیرمورد `P7-T05` که فقط به خواندن کد و انتخاب روش نیاز داشتند انجام شدند (`reports/TEST-RESULTS/capture-exclusion-review.md`، D-025).
+
+- [-] `P7-T01` ساخت نسخه اجرایی و نصب در محیط تست. (در انتظار ویندوز)
   - [ ] نصب‌کننده Windows x64 بساز.
   - [ ] نصب و uninstall فقط در محیط تست پروژه انجام شود.
   - [ ] مسیر مدل و تنظیمات در install/update حفظ شود.
   - [ ] اجرای برنامه پس از نصب بررسی شود.
-- [ ] `P7-T02` تست مجوز و ورودی میکروفون.
+- [-] `P7-T02` تست مجوز و ورودی میکروفون. (در انتظار ویندوز)
   - [ ] اجازه میکروفون.
   - [ ] نبود دستگاه ورودی.
   - [ ] device پیش‌فرض نامعتبر.
   - [ ] قطع device هنگام اجرا.
   - [ ] restart و انتخاب دوباره input.
   - [ ] پیام خطای قابل‌فهم و عدم crash.
-- [ ] `P7-T03` تست UI اصلی.
+- [-] `P7-T03` تست UI اصلی. (بخشی در Chromium انجام شد؛ بقیه در انتظار ویندوز)
   - [ ] ساخت/بازکردن/ذخیره script.
   - [ ] زبان و مدل.
   - [ ] شروع/توقف voice following.
@@ -926,7 +928,7 @@ https://github.com/Emad211/hamgam
   - [ ] ذخیره و بازیابی تنظیمات.
   - [x] (افزوده، فقط همین محیط) پنجره تنظیمات و پنجره prompter در Chromium بالا آمدند: زبان رابط `fa` و پس از reload ماندگار (با `lang="fa"`)؛ شفافیت ۰٫۵، فاصله خطوط ۲٫۲، عرض متن ۷۰ و فونت ۴۴ نوشته شد و متن prompter با ۴۴px رسم شد — `reports/TEST-RESULTS/ui-browser-report.md`، D-024.
   - [ ] ویرایش/ذخیره script، شروع و توقف گفتار، هایلایت، cue و separator و میان‌برها در پنجره واقعی (همان تست ویندوز؛ در Chromium با لایه بومی شبیه‌سازی‌شده کامل قابل اجرا نبود).
-- [ ] `P7-T04` تست پنجره.
+- [-] `P7-T04` تست پنجره. (در انتظار ویندوز)
   - [ ] always-on-top.
   - [ ] click-through و بازگشت کنترل ماوس.
   - [ ] mirror mode.
@@ -934,20 +936,20 @@ https://github.com/Emad211/hamgam
   - [ ] رفتار در monitorهای مختلف در صورت امکان.
   - [ ] رفتار DPI scaling و display scaling.
   - [ ] رفتار پس از minimize/restore.
-- [ ] `P7-T05` تست screen capture exclusion.
+- [-] `P7-T05` تست screen capture exclusion. (بررسی کد و انتخاب روش انجام شد؛ اجرای واقعی در انتظار ویندوز)
   - [x] پیاده‌سازی Windows فعلی را از روی کد و API مستندات بررسی کن. (`useWindowBehavior.ts:34` → `set_hidden_from_capture` در `lib.rs:55` → `set_content_protected` (tauri 2.12.5) → `SetWindowDisplayAffinity(..., WDA_EXCLUDEFROMCAPTURE)` در tao؛ نتیجه در tao نادیده گرفته می‌شود، پس شکست خاموش است — `reports/TEST-RESULTS/capture-exclusion-review.md`)
   - [x] روش local capture automation قابل اعتماد انتخاب کن. (PowerShell با GDI `CopyFromScreen` و یک فریم با `Windows.Graphics.Capture`؛ OBS اختیاری با هر دو روش Display Capture؛ معیار قبولی: در PNG، جای پنجره دسکتاپ باشد و متن نباشد — همان گزارش، D-025)
   - [ ] بررسی کن برنامه از captureهایی که API مربوطه پشتیبانی می‌کند حذف می‌شود.
   - [ ] رفتار روی Windows 10/11 را جداگانه ثبت کن.
   - [ ] اگر OBS یا Zoom/Meet/Teams نصب و قابل تست محلی است، تست اضافه انجام بده.
   - [ ] محدودیت API، نسخه ویندوز و capture path را صریح گزارش کن؛ هیچ API را تضمین امنیتی عمومی معرفی نکن.
-- [ ] `P7-T06` تست آنلاین/آفلاین.
+- [-] `P7-T06` تست آنلاین/آفلاین. (در انتظار ویندوز)
   - [ ] بارگذاری اولیه مدل با اینترنت.
   - [ ] بستن برنامه.
   - [ ] قطع اینترنت.
   - [ ] اجرای مجدد و تشخیص گفتار محلی.
   - [ ] اطمینان از عدم درخواست ناخواسته سرویس آنلاین.
-- [ ] `P7-T07` گزارش یکپارچه Windows.
+- [-] `P7-T07` گزارش یکپارچه Windows. (در انتظار ویندوز)
   - [ ] تست‌های خودکار موفق/ناموفق.
   - [ ] تست‌های غیرقابل اجرا و علت.
   - [ ] screenshot/log لازم بدون افشای اطلاعات شخصی.
@@ -1258,10 +1260,12 @@ https://github.com/Emad211/hamgam
 | فاز 4 – موتور تطبیق | [x] | 2026-12-23 | `reports/ALIGNMENT-ENGINE.md`، `reports/TEST-RESULTS/shadow-report.json` | موتور جدید با candidate/confidence/skip/backtrack؛ بدون افت در سناریوها |
 | فاز 5 – رفتار گفتار | [x] | 2026-12-23 | `src/lib/utterance.test.ts`، `scripts/align/stream.test.ts` | مکث، تکرار final، partial دیررس و پنجره محدود تست شد؛ soak فقط ۳ دقیقه |
 | فاز 6 – پشتیبانی فارسی | [x] | 2026-12-23 | `reports/PERSIAN-SUPPORT-REPORT.md`، `reports/SPEECH-TESTS.md` | ASR فارسی روی WAV مصنوعی: WER با واژگان ۲۰٫۷٪؛ آینه‌کردن چیدمان انجام نشد |
-| فاز 7 – Windows و UI | [!] | — | — | Windows در محیط نیست |
+| فاز 7 – Windows و UI | [!] | — | `reports/WINDOWS-HANDOFF.md`، `reports/TEST-RESULTS/ui-browser-report.md`، `reports/TEST-RESULTS/capture-exclusion-review.md` | Windows در محیط نیست؛ تنظیمات UI در Chromium سنجیده شد (D-024) و زنجیره کد capture exclusion بررسی شد (D-025) |
 | فاز 8 – عملکرد و پایداری | [x] | 2026-12-25 | `reports/TEST-RESULTS/bench-report.json`، `reports/TEST-RESULTS/soak-report-60min.json` | latency ۵۰۰ تا ۱۰k توکن اندازه‌گیری شد؛ soak ۶۰ دقیقه پاس شد: ۲۳۳٬۶۶۰٬۶۳۵ به‌روزرسانی و رشد حافظه ۰٫۰۰ مگابایت (D-023) |
 | فاز 9 – بازیابی و خطاپذیری | [-] | 2026-12-25 | `reports/TEST-RESULTS/cargo-test.md`، `reports/WINDOWS-HANDOFF.md`، `src/lib/restart.test.ts` | ۴۰ تست Rust پاس؛ خطاهای مدل/نصب/جریان و restart برنامه (اسکریپت/تنظیمات/مدل بعد از بستن ناگهانی) تست شد؛ دیسک کاملاً پر، فایل قفل‌شده واقعی، kill فرایند و update ویندوزی تست نشد (D-020) |
 | فاز 10 – نسخه نهایی | [!] | 2026-12-23 | `reports/FINAL-RELEASE-REPORT.md` | build وب سبز است؛ installer، tag و تست نصب نیاز به Windows دارند |
+
+**وضعیت ادامه از ویندوز:** همه کارهای قابل‌اجرا در این محیط انجام و روی `main` پوش شده‌اند. فاز ۷ و بخش‌های installer فاز ۱۰ فقط با ویندوز ممکن‌اند؛ از `reports/WINDOWS-HANDOFF.md` شروع کن.
 
 **آخرین تسک فعال:** فاز ۷ و ۱۰ — هر دو به Windows نیاز دارند. فهرست کارهای ویندوز در `reports/WINDOWS-HANDOFF.md` است.
 
