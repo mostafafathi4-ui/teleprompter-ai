@@ -51,6 +51,9 @@ cd src-tauri && VOSK_MODELS_DIR=/tmp/models cargo test --offline
    - پنجره: always-on-top، click-through و بازگشت، mirror، resize، DPI و چند
      مانیتور.
    - capture exclusion با OBS یا Zoom؛ رفتار ویندوز ۱۰ و ۱۱ جدا ثبت شود.
+     زنجیره کد و روش تست انتخاب‌شده در `reports/TEST-RESULTS/capture-exclusion-review.md`
+     آمده است (D-025). شکست `SetWindowDisplayAffinity` خاموش است، پس عکس گرفته‌شده را
+     ببین، نه فقط کلید تنظیمات را.
 4. تست نصب تمیز و به‌روزرسانی از نسخه قبلی، با تأیید حفظ اسکریپت‌ها و تنظیمات.
 5. `VOSK_MODELS_DIR` را به پوشه مدل‌ها بده و `cargo test` را اجرا کن؛ تست
    `tests/speech.rs` باید صدای ضبط‌شده را با دقت حداقل ۸۰٪ بشناسد.
